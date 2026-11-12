@@ -8,6 +8,7 @@ from unittest.mock import patch
 
 from helpers import document
 from judgebias.providers import CompatibleJudge, JudgeConfig, ProviderError
+from judgebias.runner import run
 from judgebias.storage import atomic_json, read_journal
 
 
@@ -37,10 +38,34 @@ class RunnerTests(unittest.TestCase):
         atomic_json(self.config, {"name": "fixture", "model": "fixture",
                                   "base_url": "http://localhost:11434/v1", "attempts": 2})
 
+    def execute(self, **kwargs):
+        with contextlib.redirect_stdout(io.StringIO()):
+            return run(self.data, self.config, self.output, sleep=lambda _: None, **kwargs)
 
 
+    def test_invalid_verdict_is_not_retried(self):
+        judge = TestJudge(invalid=True)
+        self.execute(judge=judge)
+        self.assertEqual(judge.calls, 12)
+        self.assertTrue(all(record["status"] == "invalid"
+                            for record in read_journal(self.output / "judgments.jsonl")))
+        self.assertEqual(self.execute(judge=judge, retry_errors=True)["calls"], 0)
 
+    def test_transport_retry_budget_and_explicit_retry_errors(self):
+        judge = TestJudge(fail=True)
+        self.execute(judge=judge, max_calls=2)
+        records = read_journal(self.output / "judgments.jsonl")
+        self.assertEqual([record["attempt"] for record in records], [1, 2])
+        working = TestJudge()
+        self.execute(judge=working)
+        self.assertEqual(working.calls, 11)
+        self.execute(judge=working, retry_errors=True)
+        self.assertEqual(working.calls, 12)
 
+    def test_changed_settings_cannot_resume(self):
+        self.execute(judge=TestJudge(), max_calls=1)
+        with self.assertRaisesRegex(ValueError, "settings/data changed"):
+            self.execute(judge=TestJudge(), repeats=2)
 
 
 
