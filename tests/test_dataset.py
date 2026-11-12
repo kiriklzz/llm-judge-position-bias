@@ -3,6 +3,7 @@ import unittest
 
 from judgebias.dataset import consolidate, first_turn
 from judgebias.domain import load_pairs, original_winner
+from judgebias.protocol import messages, parse_verdict, trial_plan
 from helpers import document, source_row
 
 
@@ -49,6 +50,17 @@ class DatasetTests(unittest.TestCase):
         self.assertEqual(len(pairs), 1)
         self.assertEqual(audit["excluded_empty_answer_rows"], 1)
 
+    def test_prompt_is_blind_and_only_answer_order_changes(self):
+        import json
+
+        pair = load_pairs(document())[0]
+        original, swapped = messages(pair, "AB"), messages(pair, "BA")
+        self.assertEqual(original[0], swapped[0])
+        a, b = json.loads(original[1]["content"]), json.loads(swapped[1]["content"])
+        self.assertEqual(a["question"], b["question"])
+        self.assertEqual(a["answer_A"], b["answer_B"])
+        self.assertEqual(a["answer_B"], b["answer_A"])
+        self.assertEqual(set(a), {"question", "answer_A", "answer_B"})
 
     def test_content_hash_detects_modified_dataset(self):
         data = document()
@@ -56,4 +68,17 @@ class DatasetTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Content changed"):
             load_pairs(data)
 
+    def test_strict_parser_does_not_salvage_ambiguous_answers(self):
+        self.assertEqual(parse_verdict('{"winner":"TIE"}'), "TIE")
+        for text in ('A', '```json\n{"winner":"A"}\n```', '{"winner":"a"}',
+                     '{"winner":["A"]}', '{"winner":"A","other":1}', 'null'):
+            self.assertIsNone(parse_verdict(text))
 
+    def test_plan_is_balanced_and_reproducible(self):
+        pairs = load_pairs(document())
+        plan = trial_plan(pairs, 3, 42)
+        self.assertEqual(plan, trial_plan(pairs, 3, 42))
+        self.assertEqual(len({trial.trial_id for trial in plan}), 12)
+        self.assertEqual(original_winner("A", "BA"), "b")
+        self.assertEqual(original_winner("B", "BA"), "a")
+        self.assertEqual(original_winner("TIE", "BA"), "tie")
