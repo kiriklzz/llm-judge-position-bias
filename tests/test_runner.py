@@ -7,6 +7,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from helpers import document
+from judgebias.analysis import analyze, inspect_run
 from judgebias.providers import CompatibleJudge, JudgeConfig, ProviderError
 from judgebias.runner import run
 from judgebias.storage import atomic_json, read_journal
@@ -42,6 +43,17 @@ class RunnerTests(unittest.TestCase):
         with contextlib.redirect_stdout(io.StringIO()):
             return run(self.data, self.config, self.output, sleep=lambda _: None, **kwargs)
 
+    def test_stop_and_resume_no_duplicate_terminal_records(self):
+        judge = TestJudge()
+        first = self.execute(judge=judge, max_calls=3)
+        self.assertEqual(first["calls"], 3)
+        second = self.execute(judge=judge)
+        self.assertEqual(second["calls"], 9)
+        self.assertEqual(self.execute(judge=judge)["calls"], 0)
+        self.assertEqual(judge.calls, 12)
+        manifest, pairs, records = inspect_run(self.output)
+        self.assertEqual(len(records), 12)
+        self.assertEqual(len({record["trial_id"] for record in records}), 12)
 
     def test_invalid_verdict_is_not_retried(self):
         judge = TestJudge(invalid=True)
@@ -67,7 +79,23 @@ class RunnerTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "settings/data changed"):
             self.execute(judge=TestJudge(), repeats=2)
 
+    def test_end_to_end_analysis_generates_json_csv_and_plot(self):
+        self.execute(judge=TestJudge())
+        output = self.root / "analysis"
+        result = analyze(self.output, output, samples=20)
+        self.assertEqual(result["summary"]["PF"], -1)
+        self.assertFalse(result["provisional"])
+        for name in ("summary.json", "pairs.csv", "report.md", "metrics.png", "metrics.svg"):
+            self.assertGreater((output / name).stat().st_size, 0)
 
+    def test_manifest_and_journal_tampering_rejected(self):
+        self.execute(judge=TestJudge(), max_calls=1)
+        path = self.output / "judgments.jsonl"
+        record = json.loads(path.read_text())
+        record["winner"] = "wrong"
+        path.write_text(json.dumps(record) + "\n")
+        with self.assertRaisesRegex(ValueError, "winner disagrees"):
+            inspect_run(self.output)
 
     def test_config_rejects_remote_plaintext_and_embedded_credentials(self):
         for url in ("http://example.org/v1", "https://secret@example.org/v1", "https://x/v1?key=secret"):

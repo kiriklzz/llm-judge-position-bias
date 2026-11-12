@@ -9,5 +9,8 @@ description = "Reproducible pairwise LLM judge position-bias experiments"
 requires-python = ">=3.11"
 dependencies = ["pyarrow>=18,<24", "matplotlib>=3.9,<4"]
 
+[project.scripts]
+judgebias = "judgebias.cli:main"
+
 [tool.setuptools.packages.find]
 where = ["src"]
