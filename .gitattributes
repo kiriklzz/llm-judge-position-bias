@@ -1,0 +1,2 @@
+results/main/**/*.svg -diff
+results/main/**/*.csv whitespace=cr-at-eol

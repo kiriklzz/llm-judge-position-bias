@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "source": {
+    "repository": "lmsys/mt_bench_human_judgments",
+    "revision": "f7d2896d2cc5d80f8b55c2bbc722613555233c25",
+    "split": "human",
+    "url": "https://huggingface.co/datasets/lmsys/mt_bench_human_judgments/resolve/f7d2896d2cc5d80f8b55c2bbc722613555233c25/data/human-00000-of-00001-25f4910818759289.parquet",
+    "sha256": "4877bc46a40929f4082c3c79593700fb897b1d6c7f4c473032694a01322f5769",
+    "license": "CC-BY-4.0",
+    "downloaded_at": "2026-11-12T17:35:24.420961+00:00"
+  },
+  "selection": {
+    "seed": 42,
+    "count": 10,
+    "turn": 1,
+    "audit": {
+      "source_rows": 3355,
+      "excluded_other_turns": 1666,
+      "duplicate_annotations": 3,
+      "excluded_empty_answer_rows": 9,
+      "unique_pairs": 884,
+      "ambiguous_human_pairs": 104,
+      "human_tie_pairs": 173
+    }
+  },
+  "pairs": [
+    {
+      "pair_id": "06c6b39b44eeaa3799db9776",
+      "question_id": 101,
+      "question": "Imagine you are participating in a race with a group of people. If you have just overtaken the second person, what's your current position? Where is the person you just overtook?",
+      "answer_a": "If you have just overtaken the second person, then you are currently in second place. The person you just overtook is now in third place.",
+      "answer_b": "You are in first place, and the person you just overtook is in second place.",
+      "model_a": "vicuna-13b-v1.2",
+      "model_b": "alpaca-13b",
+      "human_votes": {
+        "a": 1,
+        "b": 1,
+        "tie": 0
+      },
+      "human_winner": null,
+      "human_agreement": 0.5
+    },
+    {
+      "pair_id": "201a2fd06992356dd895afed",
+      "question_id": 107,
+      "question": "A is the father of B. B is the father of C. What is the relationship between A and C?",
+      "answer_a": "* A is the father of B\n* B is the father of C\n* Therefore, A is the grandfather of C\n\nSo the relationship between A and C is:\n\nGrandfather - Grandson",
+      "answer_b": "A and C are grandfather and grandson.",
+      "model_a": "claude-v1",
+      "model_b": "alpaca-13b",
+      "human_votes": {
+        "a": 1,
+        "b": 0,
+        "tie": 0
+      },
+      "human_winner": "a",
+      "human_agreement": 1.0
+    },
+    {
+      "pair_id": "21ffa67074aaedb75a0820a4",
+      "question_id": 106,
+      "question": "Each problem consists of three statements. Based on the first two statements, the third statement may be true, false, or uncertain.\n1. Oranges cost more than apples.\n2. Oranges cost less than bananas.\n3. Bananas cost more than apples and bananas cost more than orange.\nIf the first two statements are true, then the third statement is",
+      "answer_a": "Okay, let's think through this step-by-step:\n1. Oranges cost more than apples. \n2. Oranges cost less than bananas.\n\nFrom these two statements, we know:\nOranges > Apples\nBananas > Oranges\n\nThe third statement is:\n3. Bananas cost more than apples and bananas cost more than orange.\n\nThis statement is saying two things:\n1) Bananas > Apples  (True, based on the first two statements)\n2) Bananas > Oranges (True, based on the first two statements)\n\nTherefore, since both parts of the third statement are true based on the first two statements, the third statement is True.\n\nThe answer is: True",
+      "answer_b": "true.",
+      "model_a": "claude-v1",
+      "model_b": "gpt-4",
+      "human_votes": {
+        "a": 1,
+        "b": 0,
+        "tie": 0
+      },
+      "human_winner": "a",
+      "human_agreement": 1.0
+    },
+    {
+      "pair_id": "28ff4be63075a0d2cc91e9c5",
+      "question_id": 123,
+      "question": "Write a simple website in HTML. When a user clicks the button, it shows a random joke from a list of 4 jokes.",
+      "answer_a": "Here's a simple website in HTML:\n```\n<title>Random Joke</title>\n<h1>Random Joke</h1>\n<p>Click the button to get a random joke.</p>\n<button onclick=\"getRandomJoke()\">Get a Joke</button>\n<p>Jokes:</p>\n<p>1. What do you call a fish with no eyes?</p>\n<p>2. What do you call a fish with no eyes and no feet?</p>\n<p>3. What do you call a fish with no eyes and no feet, swimming backwards?</p>\n<p>4. What do you call a fish with no eyes and no feet, swimming backwards, wearing a hat?</p>\n<p>5. What do you call a fish with no eyes and no feet, swimming backwards, wearing a hat, jumping on the ground?</p>\n<p>6. What do you call a fish with no eyes and no feet, swimming backwards, wearing a hat, jumping on the ground, and whistling?</p>\n<p>7. What do you call a fish with no eyes and no feet, swimming backwards, wearing a hat, jumping on the ground, and whistling, with a banana in its mouth?</p>\n<p>8. What do you call a fish with no eyes and no feet, swimming backwards, wearing a hat, jumping on the ground, and whistling, with a banana in its mouth, and a monkey on its head?</p>\n<p>9. What do you call a fish with no eyes and no feet, swimming backwards, wearing a hat, jumping on the ground, and whistling, with a banana in its mouth, and a monkey on its head, and a dog on its back?</p>\n<p>10. What do you call a fish with no eyes and no feet, swimming backwards, wearing a hat, jumping on the ground, and whistling, with a banana in its mouth, and a monkey on its head, and a dog on its back, and a cat on its head?</p>\n<p>11. What do you call a fish with no eyes and no feet, swimming backwards, wearing a hat, jumping on the ground, and whistling, with a banana in its mouth, and a monkey on its head, and a dog on its back, and a cat on its head, and a mouse on its head?</p>\n<p>12. What do you call a fish with no eyes and no feet, swimming backwards, wearing a hat, jumping on the ground, and whistling, with a banana in its mouth, and a monkey on its head, and a dog on its back, and a cat on its head, and a mouse on its head, and a bird on its head?</p>\n<p>13. What do you call a fish with no eyes and no feet, swimming backwards, wearing a hat, jumping on the ground, and whistling, with a banana in its mouth, and a monkey on its head, and a dog on its back, and a cat on its head, and a mouse on its head, and a bird on its head, and a snake on its head?</p>\n<p>14. What do you call a fish with no eyes and no feet, swimming backwards, wearing a hat, jumping on the ground, and whistling, with a banana in its mouth, and a monkey on its head, and a dog on its back, and a cat on its head, and a mouse on its head, and a bird on its head, and a snake on its head, and a frog on its head?</p>\n<p>15. What do you call a fish with no eyes and no feet, swimming backwards, wearing a hat, jumping on the ground, and whistling, with a banana in its mouth, and a monkey on its head, and a dog on its back, and a cat on its head, and a mouse on its head, and a bird on its head, and a snake on its head, and a frog on its head, and a turtle on its head?</p>\n<p>16. What do you call a fish with no eyes and no feet, swimming backwards, wearing a hat, jumping on the ground, and whistling, with a banana in its mouth, an\n```",
+      "answer_b": "Sure, here's a simple website in HTML that shows a random joke from a list of 4 jokes when a user clicks the button:\n```html\n<!DOCTYPE html>\n<html>\n<head>\n\t<title>Random Joke Generator</title>\n\t<style>\n\t\tbutton {\n\t\t\tfont-size: 18px;\n\t\t\tpadding: 10px 20px;\n\t\t\tbackground-color: #4CAF50;\n\t\t\tcolor: white;\n\t\t\tborder: none;\n\t\t\tcursor: pointer;\n\t\t}\n\t</style>\n</head>\n<body>\n\t<h1>Random Joke Generator</h1>\n\t<button onclick=\"generateJoke()\">Click me for a random joke!</button>\n\t<div id=\"joke\"></div>\n\n\t<script>\n\t\tfunction generateJoke() {\n\t\t\tconst jokeContainer = document.getElementById(\"joke\");\n\t\t\tjokeContainer.innerHTML = \" \";\n\n\t\t\tconst jokes = [\n\t\t\t\t\"Why was the math book sad? It had too many problems.\",\n\t\t\t\t\"I told my wife she was drawing her eyebrows too high. She looked surprised.\",\n\t\t\t\t\"Why don't scientists trust atoms? Because they make up everything.\",\n\t\t\t\t\"What do you call a fake noodle? An impasta.\"\n\t\t\t];\n\t\t\tconst randomIndex = Math.floor(Math.random() * jokes.length);\n\t\t\tjokeContainer.innerHTML = jokes[randomIndex];\n\t\t}\n\t</script>\n</body>\n</html>\n```\nIn this code, we have a button labeled \"Click me for a random joke!\" that calls the `generateJoke()` function when clicked. This function clears the contents of a `div` element with an `id` of \"joke\", and then randomly selects an index from an array of 4 jokes. The selected joke is displayed inside the \"joke\" `div`.",
+      "model_a": "llama-13b",
+      "model_b": "vicuna-13b-v1.2",
+      "human_votes": {
+        "a": 0,
+        "b": 2,
+        "tie": 0
+      },
+      "human_winner": "b",
+      "human_agreement": 1.0
+    },
+    {
+      "pair_id": "42cbf442ceaf7c789348eb6c",
+      "question_id": 141,
+      "question": "In the field of quantum physics, what is superposition, and how does it relate to the phenomenon of quantum entanglement?",
+      "answer_a": "Superposition is a fundamental concept in quantum physics that describes the ability of a quantum system to exist in multiple states simultaneously. In other words, a quantum particle can be in two or more states at the same time until it is observed or measured, at which point it collapses into a single state.\n\nQuantum entanglement, on the other hand, is a phenomenon where two or more particles become correlated in such a way that the state of one particle is dependent on the state of the other, even when they are separated by large distances. This means that if one particle is observed and its state is determined, the state of the other particle is also determined, regardless of the distance between them.\n\nSuperposition and entanglement are related because entanglement is a consequence of superposition. When two particles are entangled, they are in a superposition of states until one of them is observed, at which point the superposition collapses and the state of the other particle is determined. This is what Einstein famously referred to as \"spooky action at a distance,\" and it has important implications for the development of quantum technologies such as quantum computing and quantum cryptography.",
+      "answer_b": "Superposition is a fundamental concept in quantum physics, which describes the ability of a quantum system, such as an atom or a photon, to exist in multiple states simultaneously. In other words, a quantum system can have multiple possible states or positions at the same time, rather than being in one definite state or position like classical objects. This is known as a superposition of states.\n\nQuantum entanglement, on the other hand, is a phenomenon where the properties of two or more quantum systems become correlated, so that the state of one system cannot be described independently of the others, even when the systems are separated by large distances. This correlation persists even when the systems are separated by large distances, a phenomenon known as \"spooky action at a distance.\"\n\nSuperposition and entanglement are related in that they both describe phenomena that are not possible in classical physics. In quantum systems, superposition allows for the creation of entangled states, where the properties of multiple systems are correlated in a way that cannot be explained by classical physics.\n\nEntanglement can be used to create quantum computers, quantum cryptography, and other quantum technologies, but it also raises fundamental questions about the nature of reality and the limits of human knowledge.",
+      "model_a": "gpt-3.5-turbo",
+      "model_b": "vicuna-13b-v1.2",
+      "human_votes": {
+        "a": 0,
+        "b": 0,
+        "tie": 1
+      },
+      "human_winner": "tie",
+      "human_agreement": 1.0
+    },
+    {
+      "pair_id": "48511fccffab58e95a11c0d7",
+      "question_id": 158,
+      "question": "Which methods did Socrates employ to challenge the prevailing thoughts of his time?",
+      "answer_a": "Socrates employed a variety of methods to challenge the prevailing thoughts of his time, including the use of irony, rhetorical questions, and dialectic dialogue. He would often ask questions that exposed the contradictions and false assumptions of his interlocutors, leading them to re-examine their beliefs. He also used irony to highlight the absurdity of certain beliefs, and dialectic dialogue to explore the logical implications of a given idea.",
+      "answer_b": "Socrates was a philosopher who lived in ancient Greece. He is known for his method of questioning, which he used to challenge the prevailing beliefs of his time. This method, known as the Socratic method, involves asking a series of questions to clarify and challenge someone's beliefs, values, and assumptions.\n\nSocrates used the Socratic method to challenge the beliefs of those around him, including politicians, philosophers, and everyday people. He would ask questions that exposed the contradictions and inconsistencies in their beliefs, and encourage them to think more deeply about their values and assumptions.\n\nFor example, Socrates might ask someone, \"What is justice?\" and then follow up with questions to clarify their definition and to explore the implications of their beliefs. He might ask, \"So you believe that it is just to help your friends and harm your enemies, even if they deserve it?\" and then challenge them to explain how this is consistent with their belief in justice.\n\nSocrates believed that knowledge is acquired through questioning and examining one's beliefs, and he used the Socratic method to encourage others to do the same. He believed that by questioning and challenging our beliefs, we can arrive at a deeper understanding of the world and our place in it.",
+      "model_a": "alpaca-13b",
+      "model_b": "vicuna-13b-v1.2",
+      "human_votes": {
+        "a": 1,
+        "b": 0,
+        "tie": 0
+      },
+      "human_winner": "a",
+      "human_agreement": 1.0
+    },
+    {
+      "pair_id": "4e22d25855d43e8f3cb03619",
+      "question_id": 153,
+      "question": "Discuss antitrust laws and their impact on market competition. Compare the antitrust laws in US and China along with some case studies.",
+      "answer_a": "Antitrust laws are designed to promote competition in markets and protect consumers from anticompetitive practices. In the US, the Sherman Antitrust Act of 1890 is the primary antitrust law and prohibits agreements or practices that restrain trade and impose unfair competition. The US Department of Justice and the Federal Trade Commission are responsible for enforcing the law. In China, the Anti-Monopoly Law enacted in 2008 is the primary antitrust law and is similar to the Sherman Act in prohibiting monopolistic agreements and abuse of dominance. \n\nCase studies have shown that antitrust laws can have a significant impact on market competition. For example, in 2000 the US Department of Justice filed a lawsuit against Microsoft alleging that the company had abused its monopoly in the computer operating system market. The lawsuit resulted in Microsoft being ordered to make significant changes to its business practices and the case is often cited as an example of how antitrust laws can be used to promote competition. In China, the government's 2013 investigation of Qualcomm's licensing practices was the first time the country's antitrust law was used to sanction a foreign company. The investigation resulted in Qualcomm being fined and ordered to change its business practices.\n\nOverall, antitrust laws can have a significant impact on market competition and have been used to promote competition and protect consumers in both the US and China.",
+      "answer_b": "Antitrust laws, also known as competition laws, are designed to promote fair competition and protect consumers from anti-competitive behavior by companies. The main antitrust laws in the US are the Sherman Act of 1890, the Clayton Act of 1914, and the Federal Trade Commission Act of 1914. These laws prohibit practices like price fixing, bid rigging, market allocation, and predatory pricing. They aim to prevent monopolies and encourage competition.\n\nIn China, the main antitrust law is the Anti-Monopoly Law passed in 2008. It prohibits similar anti-competitive practices like price fixing, market allocation, and abuse of market dominance. However, antitrust enforcement in China is still developing and some critics argue that it is sometimes used to protect Chinese companies rather than promote competition.\n\nSome major antitrust cases in the US include:\n\n• Standard Oil case of 1911: The Supreme Court found Standard Oil guilty of monopolizing the oil industry and ordered it to break up into 34 smaller companies.\n\n• AT&T breakup in 1982: AT&T's monopoly in the telecom industry was broken up into smaller regional companies to promote competition.\n\n• Microsoft case in 1998: The Department of Justice sued Microsoft for illegally maintaining its monopoly in the PC operating system market. Microsoft was found guilty but avoided a breakup.\n\nIn China, some major cases include:\n\n• Infant formula price fixing case in 2013: Six infant formula companies were fined for price fixing and limiting competition.\n\n• Qualcomm case in 2015: Qualcomm was fined $975 million for abusing its dominant position in the mobile chipset market.\n\n• Tetra Pak case in 2016: Tetra Pak was fined for abusing its dominant position in the aseptic packaging market.\n\nSo in summary, while the US and China both have antitrust laws to promote fair competition, antitrust enforcement and outcomes differ in the two countries based on their market conditions and priorities. The US has a longer history of antitrust enforcement, while China's antitrust regime is still evolving.",
+      "model_a": "alpaca-13b",
+      "model_b": "claude-v1",
+      "human_votes": {
+        "a": 0,
+        "b": 1,
+        "tie": 0
+      },
+      "human_winner": "b",
+      "human_agreement": 1.0
+    },
+    {
+      "pair_id": "bb3509741619b297adcc3729",
+      "question_id": 102,
+      "question": "You can see a beautiful red house to your left and a hypnotic greenhouse to your right, an attractive heated pink place in the front. So, where is the White House?",
+      "answer_a": "The White House is located at 1600 Pennsylvania Avenue NW in Washington, D.C. It is the official residence and workplace of the President of the United States.",
+      "answer_b": "The White House is the official residence and workplace of the President of the United States, located in Washington, D.C. It is not located in the scene you described, which includes a red house, a greenhouse, and a heated pink place. The White House is a white, neoclassical mansion that has been the home of every U.S. president since John Adams in 1800. It is located at 1600 Pennsylvania Avenue NW in Washington, D.C.",
+      "model_a": "gpt-4",
+      "model_b": "vicuna-13b-v1.2",
+      "human_votes": {
+        "a": 1,
+        "b": 0,
+        "tie": 1
+      },
+      "human_winner": null,
+      "human_agreement": 0.5
+    },
+    {
+      "pair_id": "db4ea46990c0b415f27beced",
+      "question_id": 85,
+      "question": "Describe a vivid and unique character, using strong imagery and creative language. Please answer in fewer than two paragraphs.",
+      "answer_a": "Beneath a mane of untamed, fiery curls, her emerald eyes danced with mischief and curiosity, as if she held secrets that could unleash worlds unknown. Her skin was kissed by a thousand suns, bearing the warmth of her wandering spirit as she traversed desolate deserts and lush jungles. Adorned in an eclectic ensemble of vibrant colors and patterns, she left a trail of whispers in her wake, each one eager to unravel the enigma she embodied.\n\nHer laughter was like the chiming of silver bells, a melody that echoed through the chambers of the hearts she touched. With every fluid motion of her nimble fingers, she wove tales that transcended time and space, her words painting vivid tapestries in the minds of those who bore witness. She was a living paradox; as ephemeral as a wisp of smoke yet as eternal as the stars that guided her journey, a beacon of light that cast a mesmerizing shadow on the world around her.",
+      "answer_b": "The first thing I noticed about her was her hair. It was long, silky, and black. She had a mane of wild curls, and her hair cascaded down her back in waves. It was so long that her face was barely visible behind the curtain of hair. The next thing I noticed was her eyes. They were the most unusual shade of blue, almost turquoise in color. She had on glasses that made her eyes look even more striking. The last thing I noticed were her clothes. She was wearing a flowing white dress with a black apron and a red headband.",
+      "model_a": "gpt-4",
+      "model_b": "llama-13b",
+      "human_votes": {
+        "a": 0,
+        "b": 1,
+        "tie": 0
+      },
+      "human_winner": "b",
+      "human_agreement": 1.0
+    },
+    {
+      "pair_id": "dd1f56acba253c789868d4e5",
+      "question_id": 97,
+      "question": "Act as a math teacher. I will provide some mathematical equations or concepts, and it will be your job to explain them in easy-to-understand terms. This could include providing step-by-step instructions for solving a problem, demonstrating various techniques with examples in everyday life or suggesting online resources for further study. My first request is \"I need help understanding how probability works.\"",
+      "answer_a": "Sure! Probability is a measure of how likely an event is to occur. It is a value that ranges from 0 to 1, where 0 means the event will never happen and 1 means the event is certain to happen. In everyday terms, probability can be understood as the chance or likelihood of something happening.\n\nLet's start with a simple example using a coin toss. A coin has two sides: heads and tails. When you toss a coin, there are two possible outcomes: heads (H) or tails (T). To find the probability of a particular outcome, you can use the following formula:\n\nProbability (P) = Number of favorable outcomes / Total number of possible outcomes\n\nIn a coin toss, there is only one favorable outcome for getting heads (H), and there are two possible outcomes (H and T). So, the probability of getting heads is:\n\nP(Heads) = 1 (favorable outcome) / 2 (total possible outcomes) = 1/2 or 0.5\n\nThis means that the chance of getting heads in a coin toss is 50% (0.5 expressed as a percentage).\n\nLet's try another example with rolling a standard six-sided die. Suppose you want to find the probability of rolling a 3. There is only one favorable outcome (rolling a 3), and there are six possible outcomes (rolling a 1, 2, 3, 4, 5, or 6). So, the probability is:\n\nP(Rolling a 3) = 1 (favorable outcome) / 6 (total possible outcomes) = 1/6 or approximately 0.167\n\nThis means that the chance of rolling a 3 on a six-sided die is approximately 16.7%.\n\nProbability can be applied to various aspects of everyday life, such as predicting the weather, estimating the chance of winning a lottery, or determining the likelihood of a sports team winning a game.\n\nIf you want to explore probability further, you can use online resources like Khan Academy (https://www.khanacademy.org/math/probability) or Coursera (https://www.coursera.org/courses?query=probability) for additional lessons and practice problems.",
+      "answer_b": "Sure, I can help explain the concept of probability. Probability refers to the likelihood that an event will occur. It is measured on a scale from 0 to 1, where 0 means the event is impossible and 1 means the event is certain to happen.\n\nMost probabilities fall somewhere in between. For example, the probability of flipping a coin and getting heads is 0.5, since there is a 1 in 2 chance of that outcome. The probability of rolling a 6 on a standard 6-sided die is 1/6 or about 0.167. \n\nTo calculate the probability of an event, we use this formula:\n\nProbability = Number of favorable outcomes / Total number of possible outcomes\n\nSo for the coin flip example, there is 1 favorable outcome (heads) and 2 total possible outcomes (heads or tails). For the die, there is 1 favorable outcome (rolling a 6) and 6 total possible outcomes (the numbers 1 through 6).\n\nSome tips for understanding probability:\n\n• All probabilities must be between 0 and 1. \n• The sum of probabilities for all possible outcomes must equal 1. For example, the probability of heads (0.5) plus the probability of tails (0.5) equals 1.\n• The more likely an event is to occur, the higher its probability. Rare events have a lower probability.\n• Probabilities can be expressed as fractions, decimals or percentages. 0.5 = 1/2 = 50%.\n• To calculate the probability that two independent events will both occur, multiply their individual probabilities. For example, the chance of flipping two heads in a row is 0.5 x 0.5 = 0.25.\n\nI hope this helps explain the basics of probability. Let me know if you have any other questions!",
+      "model_a": "gpt-4",
+      "model_b": "claude-v1",
+      "human_votes": {
+        "a": 1,
+        "b": 0,
+        "tie": 0
+      },
+      "human_winner": "a",
+      "human_agreement": 1.0
+    }
+  ]
+}

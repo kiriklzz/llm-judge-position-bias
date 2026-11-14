@@ -1,0 +1,61 @@
+{
+  "left": "deepseek-v4.1-flash-1017-deepinfra",
+  "right": "gemini-3.8-flash-google-ai-studio",
+  "dataset_sha256": "965279f73833063633e5859e910ae54311796081e0c50fe4ea856b42580dfc66",
+  "samples": 2000,
+  "seed": 42,
+  "tests": [
+    {
+      "metric": "RS",
+      "direction": "left-minus-right",
+      "estimand": "equal-weight mean of question-level mean pair differences",
+      "common_pairs": 100,
+      "included_pairs": 99,
+      "questions": 58,
+      "effect": -0.02619731800766284,
+      "low": -0.05028735632183909,
+      "high": -0.003830220306513417,
+      "p_value": 0.02148925537231384,
+      "p_value_holm": 0.08595702148925537
+    },
+    {
+      "metric": "PC",
+      "direction": "left-minus-right",
+      "estimand": "equal-weight mean of question-level mean pair differences",
+      "common_pairs": 100,
+      "included_pairs": 99,
+      "questions": 58,
+      "effect": -0.07155172413793104,
+      "low": -0.1387954980842912,
+      "high": -0.0035201149425288674,
+      "p_value": 0.04097951024487756,
+      "p_value_holm": 0.12293853073463268
+    },
+    {
+      "metric": "PF",
+      "direction": "left-minus-right",
+      "estimand": "equal-weight mean of question-level mean pair differences",
+      "common_pairs": 100,
+      "included_pairs": 99,
+      "questions": 58,
+      "effect": -0.0514367816091954,
+      "low": -0.12960249042145594,
+      "high": 0.03047174329501909,
+      "p_value": 0.2098950524737631,
+      "p_value_holm": 0.4197901049475262
+    },
+    {
+      "metric": "human_agreement",
+      "direction": "left-minus-right",
+      "estimand": "equal-weight mean of question-level mean pair differences",
+      "common_pairs": 100,
+      "included_pairs": 88,
+      "questions": 53,
+      "effect": -0.001572327044025157,
+      "low": -0.0649895178197065,
+      "high": 0.06185796645702299,
+      "p_value": 0.9735132433783108,
+      "p_value_holm": 0.9735132433783108
+    }
+  ]
+}

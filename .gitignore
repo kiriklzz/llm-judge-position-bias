@@ -3,7 +3,7 @@ __pycache__/
 *.egg-info/
 api_keys.py
 .env
-data/
-runs/
-artifacts/
+/data/
+/runs/
+/artifacts/
 .DS_Store
