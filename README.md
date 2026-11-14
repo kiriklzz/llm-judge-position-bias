@@ -8,7 +8,11 @@
 
 План: 100 пар первого хода × 2 порядка × 3 повтора × 3 модели = 1800 оценок.
 Конфиги OpenRouter: Qwen3.8 27B, DeepSeek V4.1 Flash 1017 и Gemini 3.8 Flash.
-Пилот с настоящими моделями ещё не выполнен.
+Gemini требует reasoning и использует уровень `minimal`; у двух остальных он отключён.
+Пилот на 10 парах завершён: 180 валидных оценок на трёх моделях.
+Основной опыт на 100 парах завершён: 1800 оценок, из них 1799 валидных.
+Один ответ Gemini обрезан по лимиту токенов и учтён как невалидный.
+Все три конфига запрашивают JSON-ответ; исходные вердикты сохраняются без исправлений.
 
 ## Установка
 
@@ -46,10 +50,10 @@ API_KEYS = {"OPENROUTER_API_KEY": "твой ключ"}
 ```bash
 judgebias prepare --count 100 --output data/pairs.json
 judgebias prepare --count 10 --output data/pilot.json
-judgebias run --data data/pilot.json --config configs/openrouter-qwen.json --output runs/pilot-qwen --max-calls 3
+judgebias run --data data/pilot.json --config configs/openrouter-qwen.json --output runs/pilot-json-qwen --max-calls 3
 ```
 
-Проверь ответы, ошибки и расход токенов в `runs/pilot-qwen/judgments.jsonl`.
+Проверь ответы, ошибки и расход токенов в `runs/pilot-json-qwen/judgments.jsonl`.
 Чтобы завершить пилот, повтори команду без `--max-calls`. Аналогично проверь
 конфиги `openrouter-deepseek.json` и `openrouter-gemini.json` в отдельных папках.
 Конфиги моделей нужно подтвердить пилотом перед основным опытом.

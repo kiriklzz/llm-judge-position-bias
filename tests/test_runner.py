@@ -102,6 +102,15 @@ class RunnerTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 JudgeConfig("test", "test", url)
 
+    def test_reasoning_effort_validation(self):
+        config = JudgeConfig("test", "test", "https://openrouter.ai/api/v1", reasoning_effort="minimal")
+        self.assertEqual(config.reasoning_effort, "minimal")
+        with self.assertRaises(ValueError):
+            JudgeConfig("test", "test", "https://openrouter.ai/api/v1",
+                        reasoning_effort="minimal", reasoning_enabled=False)
+        with self.assertRaises(ValueError):
+            JudgeConfig("test", "test", "https://example.org/v1", reasoning_effort="minimal")
+
     def test_provider_wire_format_and_secret_is_not_in_result(self):
         class Response:
             def __enter__(self):
@@ -123,3 +132,10 @@ class RunnerTests(unittest.TestCase):
                 self.assertEqual(payload["model"], "model-id")
                 self.assertFalse(payload["stream"])
                 self.assertNotIn("test-secret", json.dumps(result))
+                structured = CompatibleJudge(JudgeConfig(
+                    "test", "model-id", "https://openrouter.ai/api/v1",
+                    reasoning_effort="minimal", json_mode=True))
+                structured.evaluate([{"role": "user", "content": "JSON verdict"}])
+                payload = json.loads(request.call_args.args[0].data)
+                self.assertEqual(payload["reasoning"], {"effort": "minimal"})
+                self.assertEqual(payload["response_format"], {"type": "json_object"})

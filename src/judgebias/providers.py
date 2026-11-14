@@ -25,10 +25,14 @@ class JudgeConfig:
     attempts: int = 3
     provider_only: list[str] | None = None
     reasoning_enabled: bool | None = None
+    reasoning_effort: str | None = None
+    json_mode: bool = False
 
     def __post_init__(self):
         for field in ("name", "model", "base_url", "api_key_env"):
             required_text(getattr(self, field), field)
+        if type(self.json_mode) is not bool:
+            raise ValueError("json_mode must be a boolean")
         url = urlsplit(self.base_url)
         if url.scheme not in {"http", "https"} or not url.hostname:
             raise ValueError("base_url must be an HTTP(S) endpoint")
@@ -43,17 +47,27 @@ class JudgeConfig:
             raise ValueError("temperature must be finite and between 0 and 2")
         if self.reasoning_enabled is not None and type(self.reasoning_enabled) is not bool:
             raise ValueError("reasoning_enabled must be a boolean or null")
+        if self.reasoning_effort not in {None, "minimal", "low", "medium", "high"}:
+            raise ValueError("Unsupported reasoning effort")
+        if self.reasoning_effort is not None and self.reasoning_enabled is not None:
+            raise ValueError("Set reasoning_enabled or reasoning_effort, not both")
         if self.provider_only is not None:
             if not isinstance(self.provider_only, list) or not self.provider_only:
                 raise ValueError("provider_only must be a nonempty list")
             for provider in self.provider_only:
                 required_text(provider, "provider slug")
-        if (self.provider_only is not None or self.reasoning_enabled is not None):
+        if (self.provider_only is not None or self.reasoning_enabled is not None
+                or self.reasoning_effort is not None):
             if url.hostname != "openrouter.ai":
                 raise ValueError("Provider routing and reasoning options require OpenRouter")
 
     def to_dict(self):
-        return asdict(self)
+        result = asdict(self)
+        if self.reasoning_effort is None:
+            result.pop("reasoning_effort")
+        if not self.json_mode:
+            result.pop("json_mode")
+        return result
 
 
 def api_key(name, file="api_keys.py"):
@@ -99,6 +113,10 @@ class CompatibleJudge:
                                    "require_parameters": True}
         if self.config.reasoning_enabled is not None:
             payload["reasoning"] = {"enabled": self.config.reasoning_enabled}
+        if self.config.reasoning_effort is not None:
+            payload["reasoning"] = {"effort": self.config.reasoning_effort}
+        if self.config.json_mode:
+            payload["response_format"] = {"type": "json_object"}
         headers = {"Content-Type": "application/json", "User-Agent": "judgebias/0.1"}
         if self.key:
             headers["Authorization"] = "Bearer " + self.key

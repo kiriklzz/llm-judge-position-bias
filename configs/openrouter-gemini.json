@@ -3,10 +3,13 @@
   "model": "google/gemini-3.8-flash",
   "base_url": "https://openrouter.ai/api/v1",
   "api_key_env": "OPENROUTER_API_KEY",
-  "provider_only": ["google-ai-studio"],
-  "reasoning_enabled": false,
+  "provider_only": [
+    "google-ai-studio"
+  ],
+  "reasoning_effort": "minimal",
   "temperature": 0.7,
-  "max_tokens": 128,
+  "max_tokens": 1024,
   "timeout": 120,
-  "attempts": 3
+  "attempts": 3,
+  "json_mode": true
 }
