@@ -1,0 +1,84 @@
+# Позиционная предвзятость LLM-судей
+
+Прототип проверяет, меняет ли LLM выбор лучшего ответа после перестановки
+ответов местами. Используются реальные пары и человеческие оценки из
+[MT-Bench Human Judgments](https://huggingface.co/datasets/lmsys/mt_bench_human_judgments)
+(CC-BY-4.0). Метрики RS, PC и PF взяты из
+[Shi et al., 2025](https://aclanthology.org/2025.ijcnlp-long.18/).
+
+План: 100 пар первого хода × 2 порядка × 3 повтора × 3 модели = 1800 оценок.
+Конфиги OpenRouter: Qwen3.8 27B, DeepSeek V4.1 Flash 1017 и Gemini 3.8 Flash.
+Пилот с настоящими моделями ещё не выполнен.
+
+## Установка
+
+Python 3.11+. Репозиторий приватный: для клонирования нужен доступ.
+
+```bash
+git clone https://github.com/kiriklzz/llm-judge-position-bias.git
+cd llm-judge-position-bias
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e .
+```
+
+Версии проверенного окружения Python 3.14 — в `requirements-lock.txt`.
+Все дальнейшие команды выполняются из корня проекта.
+
+## Ключ API
+
+Создай ключ на [OpenRouter](https://openrouter.ai/settings/keys), задай ему
+лимит расходов и скопируй `api_keys.example.py` в `api_keys.py`:
+
+```python
+API_KEYS = {"OPENROUTER_API_KEY": "твой ключ"}
+```
+
+Переменная окружения `OPENROUTER_API_KEY` имеет приоритет.
+`api_keys.py` исключён из Git.
+
+## Запуск
+
+Подготовь основную выборку и пилот. Загрузчик фиксирует ревизию и хеш датасета,
+объединяет человеческие голоса и исключает дубликаты и пустые ответы.
+Готовый файл выборки не перезаписывается.
+
+```bash
+judgebias prepare --count 100 --output data/pairs.json
+judgebias prepare --count 10 --output data/pilot.json
+judgebias run --data data/pilot.json --config configs/openrouter-qwen.json --output runs/pilot-qwen --max-calls 3
+```
+
+Проверь ответы, ошибки и расход токенов в `runs/pilot-qwen/judgments.jsonl`.
+Чтобы завершить пилот, повтори команду без `--max-calls`. Аналогично проверь
+конфиги `openrouter-deepseek.json` и `openrouter-gemini.json` в отдельных папках.
+Конфиги моделей нужно подтвердить пилотом перед основным опытом.
+
+Основной запуск и анализ для одной модели:
+
+```bash
+judgebias run --config configs/openrouter-qwen.json --output runs/main-qwen
+judgebias analyze --run runs/main-qwen --output artifacts/qwen
+```
+
+После остановки повтори команду запуска: сохранённые вердикты пропускаются.
+Для повторения исчерпанных сетевых ошибок добавь `--retry-errors`.
+Некорректные вердикты сохраняются и автоматически не перегенерируются.
+Изменение данных или настроек требует новой папки запуска.
+
+Анализ создаёт JSON, CSV, Markdown и графики PNG/SVG. Он включает RS/PC/PF,
+согласие с людьми, интервалы bootstrap по вопросам, диагностику и сравнение
+способов объединять вердикты. Повторы не считаются независимыми парами.
+Это частичное воспроизведение статьи; реальные результаты появятся после опыта.
+
+## Проверка
+
+```bash
+python -m unittest discover -s tests -v
+python scripts/count_logic.py
+judgebias --help
+```
+
+Команды `plan`, `budget` и `compare` показывают план, оценивают расходы
+и сравнивают результаты моделей. Параметры доступны через `<команда> --help`.
+Прогноз стоимости приблизительный; фактический расход проверяется у провайдера.
