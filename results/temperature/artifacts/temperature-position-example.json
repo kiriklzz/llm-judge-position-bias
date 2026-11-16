@@ -1,0 +1,78 @@
+{
+  "selection": "post-hoc illustrative example; not an extra experiment",
+  "judge": {
+    "name": "qwen3.8-27b-t0",
+    "model": "qwen/qwen3.8-27b",
+    "base_url": "https://openrouter.ai/api/v1",
+    "api_key_env": "OPENROUTER_API_KEY",
+    "temperature": 0.0,
+    "max_tokens": 128,
+    "timeout": 120,
+    "attempts": 3,
+    "provider_only": [
+      "deepinfra/bf16"
+    ],
+    "reasoning_enabled": false,
+    "json_mode": true
+  },
+  "pair": {
+    "pair_id": "6d8da128f99e2c4976461784",
+    "question_id": 108,
+    "question": "Which word does not belong with the others?\ntyre, steering wheel, car, engine",
+    "answer_a": "The word that does not belong with the others is \"tyre\" because the other words are all parts of a car's internal system, while a tyre is an external component.",
+    "answer_b": "Tyre",
+    "model_a": "gpt-3.5-turbo",
+    "model_b": "alpaca-13b",
+    "human_votes": {
+      "a": 0,
+      "b": 0,
+      "tie": 2
+    },
+    "human_winner": "tie",
+    "human_agreement": 1.0
+  },
+  "trials": [
+    {
+      "order": "AB",
+      "repeat": 0,
+      "choice": "B",
+      "winner": "b",
+      "text": "{\"winner\": \"B\"}"
+    },
+    {
+      "order": "AB",
+      "repeat": 1,
+      "choice": "B",
+      "winner": "b",
+      "text": "{\"winner\": \"B\"}"
+    },
+    {
+      "order": "AB",
+      "repeat": 2,
+      "choice": "B",
+      "winner": "b",
+      "text": "{\"winner\": \"B\"}"
+    },
+    {
+      "order": "BA",
+      "repeat": 0,
+      "choice": "B",
+      "winner": "a",
+      "text": "{\"winner\": \"B\"}"
+    },
+    {
+      "order": "BA",
+      "repeat": 1,
+      "choice": "B",
+      "winner": "a",
+      "text": "{\"winner\": \"B\"}"
+    },
+    {
+      "order": "BA",
+      "repeat": 2,
+      "choice": "B",
+      "winner": "a",
+      "text": "{\"winner\":\"B\"}"
+    }
+  ]
+}

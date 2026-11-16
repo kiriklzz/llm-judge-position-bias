@@ -1,2 +1,4 @@
 results/main/**/*.svg -diff
 results/main/**/*.csv whitespace=cr-at-eol
+results/temperature/**/*.svg -diff
+results/temperature/**/*.csv whitespace=cr-at-eol
