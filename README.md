@@ -25,11 +25,24 @@ Gemini требует reasoning и использует уровень `minimal`
 
 Материалы для защиты:
 
-- [Отчёт PDF](report/report.pdf) и [исходники LaTeX](report/README.md).
+- [Отчёт PDF](report/report.pdf) и [исходник LaTeX](report/main.tex).
 - [Презентация PDF](presentation/slides.pdf), [текст выступления](presentation/speaker-notes.pdf)
-  и [исходники для Overleaf](presentation/README.md).
+  и [исходник для Overleaf](presentation/main.tex).
 
 Презентация: 9 основных слайдов и 4 резервных.
+
+Документы собираются **XeLaTeX**, основной файл в каждой папке - `main.tex`.
+Для отдельного текста выступления используется `presentation/notes.tex`.
+В Overleaf загружается ZIP с содержимым нужной папки, чтобы `main.tex` был в корне.
+Шрифты и графики включены. Таблицы отчёта обновляются командой
+`python3 report/build_tables.py`, графики - `python3 presentation/build_figures.py`.
+
+Оформление отчёта адаптировано из
+[SPbPU-student-thesis-template](https://github.com/ParkhomenkoV/SPbPU-student-thesis-template)
+(Владимир Пархоменко, Павел Дробинцев, Александр Щукин; CC BY 4.0).
+Сохранены memoir и исходный размер 14 bp; преамбула сокращена, титульный лист
+адаптирован под проект 1.5, Times New Roman заменён свободным Tempora.
+Лицензии шаблона и шрифтов находятся рядом с соответствующими файлами.
 
 ## Установка
 
