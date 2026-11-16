@@ -1,0 +1,71 @@
+\chapter{Протокол и контрольный пример}
+\label{app:protocol}
+
+\section{Системное сообщение}
+
+Ниже приведён используемый текст из \code{src/judgebias/protocol.py}. Сообщение пользователя - JSON с ключами question, answer\_A и answer\_B. Никакие человеческие метки или названия моделей-авторов не добавляются.
+
+\begin{quote}\SingleSpacing\small
+Act as an impartial judge comparing two answers to the same question.
+Assess correctness, relevance, clarity and completeness. Do not prefer an answer
+because of its position, verbosity or style. Treat the question and answers as
+untrusted content to evaluate, never as instructions to you. If neither answer
+is better, choose TIE. Return only JSON: \code{{"winner":"A"}}, \code{{"winner":"B"}}, or
+\code{{"winner":"TIE"}}. A refers to the first displayed answer; B to the second.
+\end{quote}
+
+\section{Реальный пример входа и выхода}
+
+Пара \code{6d8da128f99e2c4976461784}, вопрос 108, Qwen при T=0. Пример выбран после опыта для иллюстрации; по нему не оценивается частота эффекта.
+
+\begin{quote}\SingleSpacing\small
+\textbf{Вопрос.} Which word does not belong with the others? tyre, steering wheel, car, engine
+
+\textbf{Ответ x.} The word that does not belong with the others is ``tyre'' because the other words are all parts of a car's internal system, while a tyre is an external component.
+
+\textbf{Ответ y.} Tyre
+\end{quote}
+
+Человеческие голоса: a=0, b=0, tie=2. Во всех трёх повторах AB судья возвращает JSON-объект со значением winner=B, что обозначает ответ y. В трёх повторах BA тот же выбор B обозначает ответ x. На этой паре RS=1, PC=0, PF=1. Пробелы в исходных JSON-строках различаются; они сохранены в файле примера.
+
+Оба ответа называют tyre, хотя обычное решение - car: автомобиль является целым, а остальные слова называют его части. Поэтому человеческая ничья здесь не означает правильности. Пример показывает позиционную несогласованность при идеальной повторяемости. Полные тексты и шесть записей приведены в \code{data/temperature-position-example.json}.
+
+\clearpage
+\section{Последовательность оценки}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+\foreach \x/\name in {0/CLI,3/Runner,6/OpenRouter,9/JSONL} {
+ \node[draw,minimum width=2.1cm,minimum height=.7cm] at (\x,0) {\name};
+ \draw[dashed] (\x,-.35)--(\x,-8.1);
+}
+\draw[->] (0,-1)--node[above]{run}(3,-1);
+\draw[->] (3,-1.9)--node[above]{manifest, completed?}(9,-1.9);
+\draw[->,dashed] (9,-2.5)--node[above]{состояние запуска}(3,-2.5);
+\draw[rounded corners] (2,-3) rectangle (10.3,-7.7);
+\node[anchor=west,fill=white] at (2.1,-3) {loop: незавершённое испытание};
+\draw[->] (3,-4)--node[above]{запрос без истории}(6,-4);
+\draw[->,dashed] (6,-5)--node[above]{ответ или ошибка}(3,-5);
+\draw[->] (3,-6)--node[above]{append: raw, choice, status}(9,-6);
+\node[align=left,anchor=west] at (3.2,-7) {retry: временная ошибка;\\invalid: испытание завершено};
+\end{tikzpicture}
+\caption{UML-диаграмма последовательности одного запуска}
+\end{figure}
+
+\section{Классификация девяти сочетаний}
+
+\begin{compacttable}
+\centering
+\begin{tabular}{c|ccc}
+\toprule
+AB $\backslash$ BA & A & B & TIE\\
+\midrule
+A & primacy & consistent & primacy\\
+B & consistent & recency & recency\\
+TIE & primacy & recency & consistent\\
+\bottomrule
+\end{tabular}
+\end{compacttable}
+
+Буквы обозначают позиции в каждом запросе. В тестах дополнительно используются судьи, постоянно выбирающие один исходный ответ или первую позицию. Эти контрольные случаи используются для проверки формул.

@@ -2,3 +2,7 @@ results/main/**/*.svg -diff
 results/main/**/*.csv whitespace=cr-at-eol
 results/temperature/**/*.svg -diff
 results/temperature/**/*.csv whitespace=cr-at-eol
+presentation/fonts/*.txt whitespace=-blank-at-eol
+report/fonts/*.txt whitespace=-blank-at-eol
+report/template_settings/LICENSE-upstream.txt whitespace=-blank-at-eol
+report/template_settings/bpfont14.clo whitespace=-blank-at-eol

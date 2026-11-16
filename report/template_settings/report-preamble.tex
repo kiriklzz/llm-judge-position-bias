@@ -1,0 +1,66 @@
+% Adaptation for an individual project, not an unmodified thesis template.
+% Source and changes are recorded in report/README.md. CC BY 4.0 attribution.
+\usepackage{fontspec}
+\setmainfont[Path=fonts/,BoldFont=Tempora-Bold.otf,ItalicFont=Tempora-Italic.otf,BoldItalicFont=Tempora-BoldItalic.otf]{Tempora-Regular.otf}
+\setsansfont[Path=fonts/,BoldFont=DejaVuSans-Bold.ttf]{DejaVuSans.ttf}
+\setmonofont[Path=fonts/,Scale=.77]{DejaVuSansMono.ttf}
+\usepackage{babel}
+\babelprovide[main,import]{russian}
+\babelprovide[import]{english}
+\usepackage[a4paper,top=20mm,bottom=20mm,left=30mm,right=10mm,headheight=10mm,headsep=5mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx,booktabs,longtable,tabularx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\usepackage[unicode,hidelinks,breaklinks]{hyperref}
+\hypersetup{pdftitle={Исследование позиционной предвзятости LLM-судей},pdfauthor={Кирилл Забродин}}
+\urlstyle{same}
+\OnehalfSpacing*
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000
+\widowpenalty=10000
+\makeevenhead{plain}{}{}{\thepage}
+\makeoddhead{plain}{}{}{\thepage}
+\makerunningwidth{plain}{\textwidth}
+\makeheadrule{plain}{\textwidth}{0pt}
+\makefootrule{plain}{\textwidth}{0pt}{0pt}
+\makeevenfoot{plain}{}{}{}
+\makeoddfoot{plain}{}{}{}
+\pagestyle{plain}
+% The upstream 14 bp size command emits a space; discard it only in headers.
+\makeatletter
+\let\reportHeaderReset\m@mhe@dreset
+\renewcommand*{\m@mhe@dreset}{\reportHeaderReset\unskip}
+\makeatother
+\makechapterstyle{ProjectSPbPU}{%
+ \chapterstyle{default}
+ \setlength{\beforechapskip}{0pt}
+ \setlength{\midchapskip}{0pt}
+ \setlength{\afterchapskip}{14bp}
+ \renewcommand*{\printchaptername}{}
+ \renewcommand*{\chapnumfont}{\normalfont\bfseries}
+ \renewcommand*{\afterchapternum}{\space}
+ \renewcommand*{\printchaptertitle}[1]{\normalfont\bfseries\MakeUppercase{##1}}
+}
+\chapterstyle{ProjectSPbPU}
+\setsecheadstyle{\normalfont\bfseries}
+\setsubsecheadstyle{\normalfont\bfseries}
+\setsecnumdepth{subsection}
+\maxtocdepth{chapter}
+\setlength{\cftbeforechapterskip}{2pt}
+\renewcommand{\cftchapterfont}{\normalfont}
+\renewcommand{\cftchapterpagefont}{\normalfont}
+\renewcommand{\cftchapterleader}{\cftdotfill{\cftdotsep}}
+\captionnamefont{\normalfont\small}
+\captiontitlefont{\normalfont\small}
+\captiondelim{ - }
+\renewcommand{\figurename}{Рисунок}
+\renewcommand{\tablename}{Таблица}
+\renewcommand{\contentsname}{СОДЕРЖАНИЕ}
+\renewcommand{\bibname}{СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ}
+\newcommand{\unnumberedchapter}[1]{\chapter*{#1}\addcontentsline{toc}{chapter}{#1}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newenvironment{compacttable}{\begingroup\SingleSpacing\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.15}}{\endgroup}
+\newcommand{\reporttitle}{Исследование и прототипирование алгоритмов оценки позиционной предвзятости LLM-судей с использованием статьи Shi L. и соавторов 2025 года}

@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\caption{Описательное сравнение агрегации при T=0,7}
+\begin{compacttable}\centering
+\begin{tabular}{llrrr}
+\toprule
+Модель & Стратегия & $C_h$ & $HA_{cond}$ & $F_h$\\
+\midrule
+Qwen 27B & single\_AB & 100,0\% & 70,8\% & 70,8\%\\
+Qwen 27B & majority\_AB & 98,9\% & 68,2\% & 67,4\%\\
+Qwen 27B & majority\_balanced & 95,5\% & 67,1\% & 64,0\%\\
+Qwen 27B & unanimous\_balanced & 73,0\% & 81,5\% & 59,6\%\\
+DeepSeek Flash & single\_AB & 100,0\% & 66,3\% & 66,3\%\\
+DeepSeek Flash & majority\_AB & 97,8\% & 70,1\% & 68,5\%\\
+DeepSeek Flash & majority\_balanced & 97,8\% & 72,4\% & 70,8\%\\
+DeepSeek Flash & unanimous\_balanced & 75,3\% & 77,6\% & 58,4\%\\
+Gemini Flash & single\_AB & 98,9\% & 67,0\% & 66,3\%\\
+Gemini Flash & majority\_AB & 97,8\% & 69,0\% & 67,4\%\\
+Gemini Flash & majority\_balanced & 96,6\% & 69,8\% & 67,4\%\\
+Gemini Flash & unanimous\_balanced & 84,3\% & 73,3\% & 61,8\%\\
+\bottomrule\end{tabular}\end{compacttable}\end{table}
