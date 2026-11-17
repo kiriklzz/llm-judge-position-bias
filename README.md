@@ -99,7 +99,14 @@ judgebias analyze --run runs/main-qwen --output artifacts/qwen
 
 ## Проверка
 
+Быстрый пример использует одну реальную пару и шесть сохранённых оценок.
+Вход - `examples/control/input.json`, эталон - `examples/control/expected.json`.
+Команда сверяет выход с эталоном и сохраняет его в `artifacts/control-output.json`.
+Ключ API не нужен. Пары входного JSON обрабатываются по размеру файла.
+
+
 ```bash
+python scripts/check_example.py
 python -m unittest discover -s tests -v
 python scripts/count_logic.py
 judgebias --help
@@ -107,12 +114,7 @@ judgebias --help
 
 Справка по отдельной команде: `judgebias <команда> --help`.
 
-## Сборка отчёта и презентации
-
-Оба документа собираются XeLaTeX. Основной файл в каждой папке - `main.tex`,
-для текста выступления - `presentation/notes.tex`.
-В Overleaf загрузи содержимое нужной папки и выбери компилятор XeLaTeX.
-Шрифты и графики включены.
+## Таблицы и графики
 
 Обновление таблиц и графиков по сохранённым сводкам:
 
