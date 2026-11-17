@@ -1,0 +1,486 @@
+{
+  "qwen": {
+    "single_AB": {
+      "pairs": 200,
+      "decisions": 200,
+      "coverage": 1.0,
+      "human_eligible": 182,
+      "human_decided": 182,
+      "human_coverage": 1.0,
+      "conditional_human_agreement": 0.7252747252747253,
+      "correct_fraction_all_eligible": 0.7252747252747253,
+      "reasons": {
+        "decided": 200
+      },
+      "calls_per_pair": 1,
+      "confidence_intervals": {
+        "coverage": {
+          "low": 1.0,
+          "high": 1.0,
+          "defined_samples": 2000
+        },
+        "conditional_human_agreement": {
+          "low": 0.6594237501750455,
+          "high": 0.7921402038435562,
+          "defined_samples": 2000
+        },
+        "correct_fraction_all_eligible": {
+          "low": 0.6594237501750455,
+          "high": 0.7921402038435562,
+          "defined_samples": 2000
+        }
+      }
+    },
+    "single_BA": {
+      "pairs": 200,
+      "decisions": 200,
+      "coverage": 1.0,
+      "human_eligible": 182,
+      "human_decided": 182,
+      "human_coverage": 1.0,
+      "conditional_human_agreement": 0.6923076923076923,
+      "correct_fraction_all_eligible": 0.6923076923076923,
+      "reasons": {
+        "decided": 200
+      },
+      "calls_per_pair": 1,
+      "confidence_intervals": {
+        "coverage": {
+          "low": 1.0,
+          "high": 1.0,
+          "defined_samples": 2000
+        },
+        "conditional_human_agreement": {
+          "low": 0.627656860616587,
+          "high": 0.7545089508483033,
+          "defined_samples": 2000
+        },
+        "correct_fraction_all_eligible": {
+          "low": 0.627656860616587,
+          "high": 0.7545089508483033,
+          "defined_samples": 2000
+        }
+      }
+    },
+    "majority_AB": {
+      "pairs": 200,
+      "decisions": 197,
+      "coverage": 0.985,
+      "human_eligible": 182,
+      "human_decided": 180,
+      "human_coverage": 0.989010989010989,
+      "conditional_human_agreement": 0.7222222222222222,
+      "correct_fraction_all_eligible": 0.7142857142857143,
+      "reasons": {
+        "decided": 197,
+        "tied_vote": 3
+      },
+      "calls_per_pair": 3,
+      "confidence_intervals": {
+        "coverage": {
+          "low": 0.9670316711590297,
+          "high": 1.0,
+          "defined_samples": 2000
+        },
+        "conditional_human_agreement": {
+          "low": 0.651914428883464,
+          "high": 0.7849462365591398,
+          "defined_samples": 2000
+        },
+        "correct_fraction_all_eligible": {
+          "low": 0.6458303571428572,
+          "high": 0.7770718835304823,
+          "defined_samples": 2000
+        }
+      }
+    },
+    "majority_balanced": {
+      "pairs": 200,
+      "decisions": 188,
+      "coverage": 0.94,
+      "human_eligible": 182,
+      "human_decided": 172,
+      "human_coverage": 0.945054945054945,
+      "conditional_human_agreement": 0.7151162790697675,
+      "correct_fraction_all_eligible": 0.6758241758241759,
+      "reasons": {
+        "decided": 188,
+        "tied_vote": 12
+      },
+      "calls_per_pair": 6,
+      "confidence_intervals": {
+        "coverage": {
+          "low": 0.8989203930760908,
+          "high": 0.9744930332539107,
+          "defined_samples": 2000
+        },
+        "conditional_human_agreement": {
+          "low": 0.6497175141242938,
+          "high": 0.7839506172839507,
+          "defined_samples": 2000
+        },
+        "correct_fraction_all_eligible": {
+          "low": 0.6071376961189099,
+          "high": 0.7457650529075757,
+          "defined_samples": 2000
+        }
+      }
+    },
+    "unanimous_balanced": {
+      "pairs": 200,
+      "decisions": 146,
+      "coverage": 0.73,
+      "human_eligible": 182,
+      "human_decided": 133,
+      "human_coverage": 0.7307692307692307,
+      "conditional_human_agreement": 0.8270676691729323,
+      "correct_fraction_all_eligible": 0.6043956043956044,
+      "reasons": {
+        "decided": 146,
+        "disagreement": 54
+      },
+      "calls_per_pair": 6,
+      "confidence_intervals": {
+        "coverage": {
+          "low": 0.6597854555586514,
+          "high": 0.7961188055031518,
+          "defined_samples": 2000
+        },
+        "conditional_human_agreement": {
+          "low": 0.758329248366013,
+          "high": 0.8938086618396353,
+          "defined_samples": 2000
+        },
+        "correct_fraction_all_eligible": {
+          "low": 0.5333241758241759,
+          "high": 0.6781659608792094,
+          "defined_samples": 2000
+        }
+      }
+    }
+  },
+  "deepseek": {
+    "single_AB": {
+      "pairs": 200,
+      "decisions": 200,
+      "coverage": 1.0,
+      "human_eligible": 182,
+      "human_decided": 182,
+      "human_coverage": 1.0,
+      "conditional_human_agreement": 0.6978021978021978,
+      "correct_fraction_all_eligible": 0.6978021978021978,
+      "reasons": {
+        "decided": 200
+      },
+      "calls_per_pair": 1,
+      "confidence_intervals": {
+        "coverage": {
+          "low": 1.0,
+          "high": 1.0,
+          "defined_samples": 2000
+        },
+        "conditional_human_agreement": {
+          "low": 0.625,
+          "high": 0.7692307692307693,
+          "defined_samples": 2000
+        },
+        "correct_fraction_all_eligible": {
+          "low": 0.625,
+          "high": 0.7692307692307693,
+          "defined_samples": 2000
+        }
+      }
+    },
+    "single_BA": {
+      "pairs": 200,
+      "decisions": 200,
+      "coverage": 1.0,
+      "human_eligible": 182,
+      "human_decided": 182,
+      "human_coverage": 1.0,
+      "conditional_human_agreement": 0.7197802197802198,
+      "correct_fraction_all_eligible": 0.7197802197802198,
+      "reasons": {
+        "decided": 200
+      },
+      "calls_per_pair": 1,
+      "confidence_intervals": {
+        "coverage": {
+          "low": 1.0,
+          "high": 1.0,
+          "defined_samples": 2000
+        },
+        "conditional_human_agreement": {
+          "low": 0.6577540106951871,
+          "high": 0.7802197802197802,
+          "defined_samples": 2000
+        },
+        "correct_fraction_all_eligible": {
+          "low": 0.6577540106951871,
+          "high": 0.7802197802197802,
+          "defined_samples": 2000
+        }
+      }
+    },
+    "majority_AB": {
+      "pairs": 200,
+      "decisions": 198,
+      "coverage": 0.99,
+      "human_eligible": 182,
+      "human_decided": 180,
+      "human_coverage": 0.989010989010989,
+      "conditional_human_agreement": 0.7055555555555556,
+      "correct_fraction_all_eligible": 0.6978021978021978,
+      "reasons": {
+        "decided": 198,
+        "tied_vote": 2
+      },
+      "calls_per_pair": 3,
+      "confidence_intervals": {
+        "coverage": {
+          "low": 0.9738185450537338,
+          "high": 1.0,
+          "defined_samples": 2000
+        },
+        "conditional_human_agreement": {
+          "low": 0.6358967391304348,
+          "high": 0.7701222730471498,
+          "defined_samples": 2000
+        },
+        "correct_fraction_all_eligible": {
+          "low": 0.6304197693970695,
+          "high": 0.7627230151650312,
+          "defined_samples": 2000
+        }
+      }
+    },
+    "majority_balanced": {
+      "pairs": 200,
+      "decisions": 191,
+      "coverage": 0.955,
+      "human_eligible": 182,
+      "human_decided": 174,
+      "human_coverage": 0.9560439560439561,
+      "conditional_human_agreement": 0.735632183908046,
+      "correct_fraction_all_eligible": 0.7032967032967034,
+      "reasons": {
+        "decided": 191,
+        "tied_vote": 9
+      },
+      "calls_per_pair": 6,
+      "confidence_intervals": {
+        "coverage": {
+          "low": 0.9230769230769231,
+          "high": 0.9802955665024631,
+          "defined_samples": 2000
+        },
+        "conditional_human_agreement": {
+          "low": 0.6736690283400809,
+          "high": 0.7988513773839336,
+          "defined_samples": 2000
+        },
+        "correct_fraction_all_eligible": {
+          "low": 0.6374130157796726,
+          "high": 0.768295892169448,
+          "defined_samples": 2000
+        }
+      }
+    },
+    "unanimous_balanced": {
+      "pairs": 200,
+      "decisions": 152,
+      "coverage": 0.76,
+      "human_eligible": 182,
+      "human_decided": 139,
+      "human_coverage": 0.7637362637362637,
+      "conditional_human_agreement": 0.7985611510791367,
+      "correct_fraction_all_eligible": 0.6098901098901099,
+      "reasons": {
+        "decided": 152,
+        "disagreement": 48
+      },
+      "calls_per_pair": 6,
+      "confidence_intervals": {
+        "coverage": {
+          "low": 0.692769515562249,
+          "high": 0.8203883495145631,
+          "defined_samples": 2000
+        },
+        "conditional_human_agreement": {
+          "low": 0.7310344827586207,
+          "high": 0.8661548556430446,
+          "defined_samples": 2000
+        },
+        "correct_fraction_all_eligible": {
+          "low": 0.543459143543806,
+          "high": 0.6802370534643969,
+          "defined_samples": 2000
+        }
+      }
+    }
+  },
+  "gemini": {
+    "single_AB": {
+      "pairs": 200,
+      "decisions": 199,
+      "coverage": 0.995,
+      "human_eligible": 182,
+      "human_decided": 181,
+      "human_coverage": 0.9945054945054945,
+      "conditional_human_agreement": 0.7458563535911602,
+      "correct_fraction_all_eligible": 0.7417582417582418,
+      "reasons": {
+        "decided": 199,
+        "missing_or_invalid": 1
+      },
+      "calls_per_pair": 1,
+      "confidence_intervals": {
+        "coverage": {
+          "low": 0.9836956521739131,
+          "high": 1.0,
+          "defined_samples": 2000
+        },
+        "conditional_human_agreement": {
+          "low": 0.6841817658901352,
+          "high": 0.8092485549132948,
+          "defined_samples": 2000
+        },
+        "correct_fraction_all_eligible": {
+          "low": 0.680628272251309,
+          "high": 0.8052631578947368,
+          "defined_samples": 2000
+        }
+      }
+    },
+    "single_BA": {
+      "pairs": 200,
+      "decisions": 200,
+      "coverage": 1.0,
+      "human_eligible": 182,
+      "human_decided": 182,
+      "human_coverage": 1.0,
+      "conditional_human_agreement": 0.7472527472527473,
+      "correct_fraction_all_eligible": 0.7472527472527473,
+      "reasons": {
+        "decided": 200
+      },
+      "calls_per_pair": 1,
+      "confidence_intervals": {
+        "coverage": {
+          "low": 1.0,
+          "high": 1.0,
+          "defined_samples": 2000
+        },
+        "conditional_human_agreement": {
+          "low": 0.683601926461054,
+          "high": 0.8156501696541797,
+          "defined_samples": 2000
+        },
+        "correct_fraction_all_eligible": {
+          "low": 0.683601926461054,
+          "high": 0.8156501696541797,
+          "defined_samples": 2000
+        }
+      }
+    },
+    "majority_AB": {
+      "pairs": 200,
+      "decisions": 198,
+      "coverage": 0.99,
+      "human_eligible": 182,
+      "human_decided": 180,
+      "human_coverage": 0.989010989010989,
+      "conditional_human_agreement": 0.7611111111111111,
+      "correct_fraction_all_eligible": 0.7527472527472527,
+      "reasons": {
+        "decided": 198,
+        "tied_vote": 1,
+        "missing_or_invalid": 1
+      },
+      "calls_per_pair": 3,
+      "confidence_intervals": {
+        "coverage": {
+          "low": 0.9744865253793825,
+          "high": 1.0,
+          "defined_samples": 2000
+        },
+        "conditional_human_agreement": {
+          "low": 0.7,
+          "high": 0.8222311827956988,
+          "defined_samples": 2000
+        },
+        "correct_fraction_all_eligible": {
+          "low": 0.692759499536608,
+          "high": 0.8136718185757619,
+          "defined_samples": 2000
+        }
+      }
+    },
+    "majority_balanced": {
+      "pairs": 200,
+      "decisions": 194,
+      "coverage": 0.97,
+      "human_eligible": 182,
+      "human_decided": 178,
+      "human_coverage": 0.978021978021978,
+      "conditional_human_agreement": 0.7640449438202247,
+      "correct_fraction_all_eligible": 0.7472527472527473,
+      "reasons": {
+        "decided": 194,
+        "tied_vote": 5,
+        "missing_or_invalid": 1
+      },
+      "calls_per_pair": 6,
+      "confidence_intervals": {
+        "coverage": {
+          "low": 0.9346733668341709,
+          "high": 0.9953051643192489,
+          "defined_samples": 2000
+        },
+        "conditional_human_agreement": {
+          "low": 0.7005508474576271,
+          "high": 0.8282224081303835,
+          "defined_samples": 2000
+        },
+        "correct_fraction_all_eligible": {
+          "low": 0.6841906902935732,
+          "high": 0.8121633287292818,
+          "defined_samples": 2000
+        }
+      }
+    },
+    "unanimous_balanced": {
+      "pairs": 200,
+      "decisions": 169,
+      "coverage": 0.845,
+      "human_eligible": 182,
+      "human_decided": 156,
+      "human_coverage": 0.8571428571428571,
+      "conditional_human_agreement": 0.7884615384615384,
+      "correct_fraction_all_eligible": 0.6758241758241759,
+      "reasons": {
+        "decided": 169,
+        "disagreement": 30,
+        "missing_or_invalid": 1
+      },
+      "calls_per_pair": 6,
+      "confidence_intervals": {
+        "coverage": {
+          "low": 0.7914585838579613,
+          "high": 0.8911945257940976,
+          "defined_samples": 2000
+        },
+        "conditional_human_agreement": {
+          "low": 0.7246307134894091,
+          "high": 0.8589765100671141,
+          "defined_samples": 2000
+        },
+        "correct_fraction_all_eligible": {
+          "low": 0.6136363636363636,
+          "high": 0.739584874260355,
+          "defined_samples": 2000
+        }
+      }
+    }
+  }
+}

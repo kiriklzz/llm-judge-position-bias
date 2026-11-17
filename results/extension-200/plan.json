@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "frozen_at": "2026-11-16T08:35:13.899133+00:00",
+  "original_pairs": 100,
+  "additional_pairs": 100,
+  "pooled_pairs": 200,
+  "pooled_questions": 78,
+  "additional_questions": 59,
+  "models": [
+    "qwen/qwen3.8-27b",
+    "deepseek/deepseek-v4.1-flash-1017",
+    "google/gemini-3.8-flash"
+  ],
+  "temperatures": [
+    0.7,
+    0.0
+  ],
+  "repeats": 3,
+  "plan_seed": 42,
+  "new_planned_terminal_judgments": 3600,
+  "soft_new_spending_limit_usd": 2.5,
+  "analysis": {
+    "status": "exploratory extension after observing the original results; not preregistered confirmation",
+    "sampling": "100 uniform new pairs excluding all original pairs; fixed N, no significance-based stopping",
+    "views": [
+      "additional 100 separately",
+      "pooled 200 with original results"
+    ],
+    "metrics": [
+      "RS",
+      "PC",
+      "PF",
+      "human_agreement"
+    ],
+    "resampling_unit": "question",
+    "bootstrap_samples": 2000,
+    "randomization_samples": 2000,
+    "seed": 42,
+    "holm_families": "12 model comparisons at T=0.7; separately 12 temperature comparisons, in each view",
+    "provider_time_confound": "batches measured at different times; retain original run IDs and batch origin"
+  },
+  "config_sha256": {
+    "configs/openrouter-qwen.json": "cfed42fb90af08c33295244db6bb4e8d1f7a53d9e757e6be927b504ea4118d25",
+    "configs/openrouter-qwen-t0.json": "574c05d623728fa22998f2c93a2a1c0367024565bbc0d560d18e1a3b03f90740",
+    "configs/openrouter-deepseek.json": "415fc68b00bcb3441e6b3f65b87a3039baf5bf7454236d1e6d3f37a2913ac363",
+    "configs/openrouter-deepseek-t0.json": "3b03b6490c069d30a7a334ab08f4e4a7e51ecad82d946d2929a89b3343706084",
+    "configs/openrouter-gemini.json": "39b620c650684980cbb88b7ae66e2a0a0d76ce2d13263b206747c6e5314c87ef",
+    "configs/openrouter-gemini-t0.json": "0d1b3016240a8af3cefa0ed7281057ed6ca5d52fc8f150e2ab822eea8f202106"
+  },
+  "original_file_sha256": {
+    "results/main/runs/main-qwen/dataset.json": "747290089b342b893dd81f5321bd5937b23f527a2eaad9e70d751d53eaf2e6b3",
+    "results/main/runs/main-qwen/manifest.json": "0466fe3bfd6505733d70a9da71e64d266fedd2b578a6e0be98b21915730cfc24",
+    "results/main/runs/main-qwen/judgments.jsonl": "0c78efc818e6227e33631ae9edf1b68207445b1ef7bfbbe93cfd5d0188665ba5",
+    "results/temperature/runs/t0-qwen/dataset.json": "747290089b342b893dd81f5321bd5937b23f527a2eaad9e70d751d53eaf2e6b3",
+    "results/temperature/runs/t0-qwen/manifest.json": "50e7d30530a30afbc8a31d233123aa26ace689f4a190efa8e29355d25169cd56",
+    "results/temperature/runs/t0-qwen/judgments.jsonl": "a04c96e1a2458ed624e1e3665a65f536155c8d2cdf4c6b821dc16f9f6ab211cd",
+    "results/main/runs/main-deepseek/dataset.json": "747290089b342b893dd81f5321bd5937b23f527a2eaad9e70d751d53eaf2e6b3",
+    "results/main/runs/main-deepseek/manifest.json": "fbb5150e1ede3f631088b7e8fbe5451c8b5707f7033fdfc96e2626a16c157c64",
+    "results/main/runs/main-deepseek/judgments.jsonl": "ba4365ffaa8b5ca9a634544eb43f55075efb5fcdfb34d9f128da1b8d27879bac",
+    "results/temperature/runs/t0-deepseek/dataset.json": "747290089b342b893dd81f5321bd5937b23f527a2eaad9e70d751d53eaf2e6b3",
+    "results/temperature/runs/t0-deepseek/manifest.json": "2a1ed6fe706d2b46ee8b47964f3954ec8c10840a8a56adfcc4d440920a3b71f1",
+    "results/temperature/runs/t0-deepseek/judgments.jsonl": "76e05840752f243bc15961f968642d508b1ccac61a5ee5fbd410f1d4081b88b2",
+    "results/main/runs/main-gemini/dataset.json": "747290089b342b893dd81f5321bd5937b23f527a2eaad9e70d751d53eaf2e6b3",
+    "results/main/runs/main-gemini/manifest.json": "ed1035dadf6e03472e45e439046b98874348c28d1edf17ab56667e1ac4edd6dc",
+    "results/main/runs/main-gemini/judgments.jsonl": "34b5eeb013345511d04d301ebfa0ae95506bb0e6fb0dd11067aec6a32697fdcb",
+    "results/temperature/runs/t0-gemini/dataset.json": "747290089b342b893dd81f5321bd5937b23f527a2eaad9e70d751d53eaf2e6b3",
+    "results/temperature/runs/t0-gemini/manifest.json": "f441e385e9b0cc5ff871045c7b08411ab6c06d82346bd98d0c7d58a7d5312341",
+    "results/temperature/runs/t0-gemini/judgments.jsonl": "37a96df59151c7fd752387d40ee86798ade09d73c84f3658f2b5e4621d1baf86"
+  },
+  "additional_dataset_sha256": "34af5318430bb97ab17720fc95392014471b6f013e18e6990404d23278e0f33e",
+  "pooled_dataset_sha256": "741d1acbdcd5e7eee822080c57e43e71aed3809107e08b29c951bacc781ce5ab"
+}

@@ -6,3 +6,5 @@ presentation/fonts/*.txt whitespace=-blank-at-eol
 report/fonts/*.txt whitespace=-blank-at-eol
 report/template_settings/LICENSE-upstream.txt whitespace=-blank-at-eol
 report/template_settings/bpfont14.clo whitespace=-blank-at-eol
+results/extension-200/**/*.svg -diff
+results/extension-200/**/*.csv whitespace=cr-at-eol
