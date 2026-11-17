@@ -1,25 +1,25 @@
-% XeLaTeX; adapted from ParkhomenkoV/SPbPU-student-thesis-template.
-% Report-specific preamble; original 14 bp size definition is retained.
-\newcommand*{\anyptfilebase}{template_settings/bpfont}
-\newcommand*{\anyptsize}{14}
-\documentclass[extrafontsizes,a4paper,*pt,oneside,openany]{memoir}
-\input{template_settings/report-preamble}
+% SPbPU-BCI-template; compile with pdfLaTeX and biber.
+\input{template_settings/ch_preamble}
+\input{my_folder/my_settings}
 \begin{document}
-\renewcommand{\contentsname}{СОДЕРЖАНИЕ}
-\renewcommand{\bibname}{СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ}
-\renewcommand{\figurename}{Рисунок}
+\input{template_settings/common/renames}
 \input{my_folder/title}
 \input{my_folder/abstract}
 \clearpage
-\tableofcontents*
+\tableofcontents
+\chapter{Введение}
 \input{my_folder/introduction}
+\chapter{Материалы и методы}
 \input{my_folder/method}
 \input{my_folder/data}
 \input{my_folder/implementation}
+\chapter{Результаты}
 \input{my_folder/results}
+\chapter{Обсуждение}
 \input{my_folder/discussion}
 \input{my_folder/conclusion}
-\input{my_folder/references}
+\clearpage
+\printbibliography[heading=bibintoc,title={Список использованных источников}]
 \appendix
 \input{my_folder/appendix-protocol}
 \input{my_folder/appendix-reproduction}

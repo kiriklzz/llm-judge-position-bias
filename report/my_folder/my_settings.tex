@@ -1,0 +1,36 @@
+% Source: ParkhomenkoV/SPbPU-BCI-template, CC BY 4.0.
+% Editors: Vladimir Parkhomenko, Konstantin Shvetsov, Alexander Schukin.
+% Course-specific additions to the unmodified SPbPU-BCI preamble.
+\usepackage{tikz,booktabs,tabularx}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\addbibresource{my_folder/references.bib}
+\ExecuteBibliographyOptions{sorting=none}
+\hypersetup{pdftitle={Позиционная предвзятость LLM-судей},pdfauthor={Кирилл Забродин},hidelinks}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newenvironment{compacttable}{\begingroup\SingleSpacing\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.15}}{\endgroup}
+\newcommand{\unnumberedchapter}[1]{\chapter*{#1}\addcontentsline{toc}{chapter}{#1}}
+% Discard the leading space emitted by the vendor 14 bp font-size command in headers.
+\makeatletter
+\let\reportHeaderReset\m@mhe@dreset
+\renewcommand*{\m@mhe@dreset}{\reportHeaderReset\unskip}
+\makeatother
+% The legacy size command leaves a nonzero empty-header box in modern memoir.
+\setlength{\headheight}{20pt}
+% Keep a separate algorithm float instead of the template's figure alias.
+\makeatletter
+\renewcommand{\algocf@float}{algocf}
+\makeatother
+\SetAlgorithmName{Алгоритм}{Алгоритм}{Список алгоритмов}
+
+\maxtocdepth{chapter}
+\settocdepth{chapter}
+% Narrow code labels keep long repository paths inside the text area.
+\renewcommand{\code}[1]{{\small\texttt{\detokenize{#1}}}}
+% The upstream 0.7 em box is too narrow for two-digit page numbers.
+\setpnumwidth{2em}
+\setrmarg{3em}
+% Use the project's simple hyphen typography in the generated bibliography.
+\AtBeginBibliography{\renewcommand*{\newblockpunct}{\addperiod\space-\space\bibsentence}}
+\DefineBibliographyExtras{english}{\protected\def\bibrangedash{-}}
+\DefineBibliographyExtras{russian}{\protected\def\bibrangedash{-}}
+\DeclareFieldFormat{urldate}{\foreignlanguage{russian}{(дата обращения: \mkdayzeros{\thefield{urlday}}.\mkmonthzeros{\thefield{urlmonth}}.\mkyearzeros{\thefield{urlyear}})}}

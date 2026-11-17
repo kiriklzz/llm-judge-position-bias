@@ -30,6 +30,7 @@ python3 -m venv .venv\\
 source .venv/bin/activate\\
 python -m pip install -e .\\
 python -m unittest discover -s tests -v\\
+python scripts/check\_example.py\\
 judgebias analyze --run results/main/runs/main-qwen --output artifacts/recheck-qwen\\
 judgebias analyze --run results/main/runs/main-deepseek --output artifacts/recheck-deepseek\\
 judgebias analyze --run results/main/runs/main-gemini --output artifacts/recheck-gemini
