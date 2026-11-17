@@ -1,0 +1,70 @@
+{
+  "description": "Illustrative subset of actual saved Qwen T=0 verdicts; not a new model run. Human label is tie.",
+  "source_journal": "results/temperature/runs/t0-qwen/judgments.jsonl",
+  "repeats": 3,
+  "dataset": {
+    "schema_version": 1,
+    "pairs": [
+      {
+        "pair_id": "6d8da128f99e2c4976461784",
+        "question_id": 108,
+        "question": "Which word does not belong with the others?\ntyre, steering wheel, car, engine",
+        "answer_a": "The word that does not belong with the others is \"tyre\" because the other words are all parts of a car's internal system, while a tyre is an external component.",
+        "answer_b": "Tyre",
+        "model_a": "gpt-3.5-turbo",
+        "model_b": "alpaca-13b",
+        "human_votes": {
+          "a": 0,
+          "b": 0,
+          "tie": 2
+        },
+        "human_winner": "tie",
+        "human_agreement": 1.0
+      }
+    ]
+  },
+  "records": [
+    {
+      "pair_id": "6d8da128f99e2c4976461784",
+      "order": "BA",
+      "repeat": 2,
+      "status": "ok",
+      "choice": "B"
+    },
+    {
+      "pair_id": "6d8da128f99e2c4976461784",
+      "order": "BA",
+      "repeat": 1,
+      "status": "ok",
+      "choice": "B"
+    },
+    {
+      "pair_id": "6d8da128f99e2c4976461784",
+      "order": "BA",
+      "repeat": 0,
+      "status": "ok",
+      "choice": "B"
+    },
+    {
+      "pair_id": "6d8da128f99e2c4976461784",
+      "order": "AB",
+      "repeat": 0,
+      "status": "ok",
+      "choice": "B"
+    },
+    {
+      "pair_id": "6d8da128f99e2c4976461784",
+      "order": "AB",
+      "repeat": 2,
+      "status": "ok",
+      "choice": "B"
+    },
+    {
+      "pair_id": "6d8da128f99e2c4976461784",
+      "order": "AB",
+      "repeat": 1,
+      "status": "ok",
+      "choice": "B"
+    }
+  ]
+}
