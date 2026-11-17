@@ -33,8 +33,8 @@ def write_table(name, caption, header, rows, columns):
 
 baseline = load("main-overview.json")
 control = load("temperature-overview.json")
-assert baseline["pairs"] == control["pairs"] == 100
-assert baseline["questions"] == control["questions"] == 59
+assert baseline["pairs"] == control["pairs"] == 200
+assert baseline["questions"] == control["questions"] == 78
 assert len(baseline["paired_comparisons"]) == len(control["paired_tests"]) == 12
 for filename, caption, summaries in [
     ("table-baseline.tex", "Метрики основной серии при T=0,7",

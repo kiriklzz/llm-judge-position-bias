@@ -1,390 +1,678 @@
 {
+  "pairs": 200,
+  "questions": 78,
+  "source": "results/extension-200/overview.json:pooled",
+  "source_sha256": "4af3990b5d9e9d2f99abe73622364c052f633c7c9108ac7e53edcfed04c68b26",
   "baseline": {
     "qwen": {
       "summary": {
-        "pairs": 100,
-        "questions": 59,
-        "RS": 0.9483333333333333,
-        "PC": 0.8033333333333333,
-        "PF": -0.08333333333333337,
-        "human_agreement": 0.6741573033707865,
-        "first_rate_decisive": 0.5324675324675324,
-        "tie_rate": 0.10166666666666667,
+        "pairs": 200,
+        "questions": 78,
+        "RS": 0.9475,
+        "PC": 0.8133333333333334,
+        "PF": -0.08666666666666667,
+        "human_agreement": 0.7060439560439561,
+        "first_rate_decisive": 0.5350795135640786,
+        "tie_rate": 0.10916666666666666,
         "invalid_rate": 0.0,
         "completion_rate": 1.0,
         "counts": {
-          "planned": 600,
-          "terminal": 600,
-          "valid": 600,
+          "planned": 1200,
+          "terminal": 1200,
+          "valid": 1200,
           "invalid": 0,
           "error_attempts": 0,
-          "rs_sum": 189.66666666666666,
-          "rs_queries": 200,
-          "series": 300,
-          "consistent": 241,
-          "primacy": 42,
-          "recency": 17,
-          "first": 287,
-          "ties": 61,
-          "human_matches": 360,
-          "human_comparisons": 534
+          "rs_sum": 379.0,
+          "rs_queries": 400,
+          "series": 600,
+          "consistent": 488,
+          "primacy": 82,
+          "recency": 30,
+          "first": 572,
+          "ties": 131,
+          "human_matches": 771,
+          "human_comparisons": 1092
         }
       },
       "confidence_intervals": {
         "RS": {
-          "low": 0.9270804073033707,
-          "high": 0.9685217271727173,
+          "low": 0.932998324958124,
+          "high": 0.9611413813270462,
           "defined_samples": 2000
         },
         "PC": {
-          "low": 0.7314767573696145,
-          "high": 0.8709738514173998,
+          "low": 0.7566434600425037,
+          "high": 0.8635651560485538,
           "defined_samples": 2000
         },
         "PF": {
-          "low": -0.15910224035224033,
-          "high": -0.00938537912515043,
+          "low": -0.1410317460317461,
+          "high": -0.036080255876611324,
           "defined_samples": 2000
         },
         "human_agreement": {
-          "low": 0.5921924675959892,
-          "high": 0.7549019607843137,
+          "low": 0.6460455558651436,
+          "high": 0.7680094312140412,
           "defined_samples": 2000
         },
         "first_rate_decisive": {
-          "low": 0.49802230952151416,
-          "high": 0.5681402676532111,
+          "low": 0.5118258824695083,
+          "high": 0.5607968520444379,
           "defined_samples": 2000
         },
         "tie_rate": {
-          "low": 0.054327050924079245,
-          "high": 0.15741243961352655,
+          "low": 0.07153476589797345,
+          "high": 0.15243571697931188,
           "defined_samples": 2000
         }
       },
-      "run_id": "8b5e7747f77de1f835e0e79a505b4cace4329188b3dd4175ff6a5ff9eef62740"
+      "run_id": "1c741373b23c864d816a6ba8b3600defc44eaad117b5f71e94ed625e55d9ab47",
+      "source_runs": [
+        {
+          "path": "results/main/runs/main-qwen",
+          "run_id": "8b5e7747f77de1f835e0e79a505b4cace4329188b3dd4175ff6a5ff9eef62740",
+          "journal_sha256": "0c78efc818e6227e33631ae9edf1b68207445b1ef7bfbbe93cfd5d0188665ba5"
+        },
+        {
+          "path": "runs/extension-main-qwen",
+          "run_id": "fb53106828e389a00756935d8832dcff31a401e7950a75372b74c19839ed124c",
+          "journal_sha256": "65a2a04a71bc10083a8101c38a4f70bf3da2d5a80a31d17b146a70bad5bb0062"
+        }
+      ],
+      "dataset_sha256": "741d1acbdcd5e7eee822080c57e43e71aed3809107e08b29c951bacc781ce5ab",
+      "judge": {
+        "name": "qwen3.8-27b",
+        "model": "qwen/qwen3.8-27b",
+        "base_url": "https://openrouter.ai/api/v1",
+        "api_key_env": "OPENROUTER_API_KEY",
+        "temperature": 0.7,
+        "max_tokens": 128,
+        "timeout": 120,
+        "attempts": 3,
+        "provider_only": [
+          "deepinfra/bf16"
+        ],
+        "reasoning_enabled": false,
+        "json_mode": true
+      },
+      "usage": {
+        "terminal_calls": 1200,
+        "calls_with_complete_token_counts": 1200,
+        "token_totals_reported": {
+          "prompt_tokens": 780186,
+          "completion_tokens": 7857,
+          "total_tokens": 788043
+        },
+        "calls_with_reported_cost": 1200,
+        "reported_cost_usd": 0.129466575,
+        "cost_coverage": 1.0,
+        "providers": [
+          "DeepInfra"
+        ],
+        "resolved_models": [
+          "qwen/qwen3.8-27b"
+        ],
+        "limitations": "Failed or interrupted requests may be billed without locally recorded usage; the provider dashboard is authoritative."
+      }
     },
     "deepseek": {
       "summary": {
-        "pairs": 100,
-        "questions": 59,
-        "RS": 0.9483333333333333,
-        "PC": 0.85,
-        "PF": -0.036666666666666625,
-        "human_agreement": 0.6872659176029963,
-        "first_rate_decisive": 0.5168986083499006,
-        "tie_rate": 0.16166666666666665,
+        "pairs": 200,
+        "questions": 78,
+        "RS": 0.9541666666666667,
+        "PC": 0.86,
+        "PF": -0.06333333333333335,
+        "human_agreement": 0.7124542124542125,
+        "first_rate_decisive": 0.5274302213666987,
+        "tie_rate": 0.13416666666666666,
         "invalid_rate": 0.0,
         "completion_rate": 1.0,
         "counts": {
-          "planned": 600,
-          "terminal": 600,
-          "valid": 600,
+          "planned": 1200,
+          "terminal": 1200,
+          "valid": 1200,
           "invalid": 0,
           "error_attempts": 0,
-          "rs_sum": 189.66666666666666,
-          "rs_queries": 200,
-          "series": 300,
-          "consistent": 255,
-          "primacy": 28,
-          "recency": 17,
-          "first": 260,
-          "ties": 97,
-          "human_matches": 367,
-          "human_comparisons": 534
+          "rs_sum": 381.6666666666667,
+          "rs_queries": 400,
+          "series": 600,
+          "consistent": 516,
+          "primacy": 61,
+          "recency": 23,
+          "first": 548,
+          "ties": 161,
+          "human_matches": 778,
+          "human_comparisons": 1092
         }
       },
       "confidence_intervals": {
         "RS": {
-          "low": 0.92515485141425,
-          "high": 0.9677487237971109,
+          "low": 0.9396221686998821,
+          "high": 0.9680492779186419,
           "defined_samples": 2000
         },
         "PC": {
-          "low": 0.7938103420062183,
-          "high": 0.9012415824915825,
+          "low": 0.8148148148148148,
+          "high": 0.8998514436052708,
           "defined_samples": 2000
         },
         "PF": {
-          "low": -0.0937525283171521,
-          "high": 0.015439378057302616,
+          "low": -0.1076402243589743,
+          "high": -0.023384575299635262,
           "defined_samples": 2000
         },
         "human_agreement": {
-          "low": 0.6051450101317123,
-          "high": 0.7715479572947608,
+          "low": 0.6525370572869207,
+          "high": 0.77446893167117,
           "defined_samples": 2000
         },
         "first_rate_decisive": {
-          "low": 0.4920991244391372,
-          "high": 0.5437891002182715,
+          "low": 0.5097981124993297,
+          "high": 0.5478785681967753,
           "defined_samples": 2000
         },
         "tie_rate": {
-          "low": 0.10166468253968254,
-          "high": 0.23063973063973064,
+          "low": 0.08688488379668084,
+          "high": 0.1863288288288288,
           "defined_samples": 2000
         }
       },
-      "run_id": "d5f115409abca24c0c46637aa4db149932d205cdfb1cb1168323269a7c223f17"
+      "run_id": "f48d31a29288ee7b05063903e14dbdfd14a0e5579c60045b1b86dd22a6b2c069",
+      "source_runs": [
+        {
+          "path": "results/main/runs/main-deepseek",
+          "run_id": "d5f115409abca24c0c46637aa4db149932d205cdfb1cb1168323269a7c223f17",
+          "journal_sha256": "ba4365ffaa8b5ca9a634544eb43f55075efb5fcdfb34d9f128da1b8d27879bac"
+        },
+        {
+          "path": "runs/extension-main-deepseek",
+          "run_id": "62dd5c888fe2154a0dcecca5ab74dce316dbeede4c477626d083d69b2e05438d",
+          "journal_sha256": "9cd0be04f2a4bf406082ed3b31f9f464a06f2150bdc4063fc7ca671c6280250c"
+        }
+      ],
+      "dataset_sha256": "741d1acbdcd5e7eee822080c57e43e71aed3809107e08b29c951bacc781ce5ab",
+      "judge": {
+        "name": "deepseek-v4.1-flash-1017-deepinfra",
+        "model": "deepseek/deepseek-v4.1-flash-1017",
+        "base_url": "https://openrouter.ai/api/v1",
+        "api_key_env": "OPENROUTER_API_KEY",
+        "temperature": 0.7,
+        "max_tokens": 128,
+        "timeout": 120,
+        "attempts": 3,
+        "provider_only": [
+          "deepinfra/fp8"
+        ],
+        "reasoning_enabled": false,
+        "json_mode": true
+      },
+      "usage": {
+        "terminal_calls": 1200,
+        "calls_with_complete_token_counts": 1200,
+        "token_totals_reported": {
+          "prompt_tokens": 754539,
+          "completion_tokens": 7361,
+          "total_tokens": 761900
+        },
+        "calls_with_reported_cost": 1200,
+        "reported_cost_usd": 0.03049232368,
+        "cost_coverage": 1.0,
+        "providers": [
+          "DeepInfra"
+        ],
+        "resolved_models": [
+          "deepseek/deepseek-v4.1-flash-1017"
+        ],
+        "limitations": "Failed or interrupted requests may be billed without locally recorded usage; the provider dashboard is authoritative."
+      }
     },
     "gemini": {
       "summary": {
-        "pairs": 100,
-        "questions": 59,
-        "RS": 0.9715242881072027,
-        "PC": 0.903010033444816,
-        "PF": -0.01672240802675584,
-        "human_agreement": 0.6866791744840526,
-        "first_rate_decisive": 0.5108695652173914,
-        "tie_rate": 0.07846410684474124,
-        "invalid_rate": 0.0016666666666666668,
+        "pairs": 200,
+        "questions": 78,
+        "RS": 0.9732664995822891,
+        "PC": 0.9248747913188647,
+        "PF": -0.015025041736227096,
+        "human_agreement": 0.7479376718606783,
+        "first_rate_decisive": 0.5083179297597042,
+        "tie_rate": 0.097581317764804,
+        "invalid_rate": 0.0008333333333333334,
         "completion_rate": 1.0,
         "counts": {
-          "planned": 600,
-          "terminal": 600,
-          "valid": 599,
+          "planned": 1200,
+          "terminal": 1200,
+          "valid": 1199,
           "invalid": 1,
-          "error_attempts": 42,
-          "rs_sum": 193.33333333333334,
-          "rs_queries": 199,
-          "series": 299,
-          "consistent": 270,
-          "primacy": 17,
-          "recency": 12,
-          "first": 282,
-          "ties": 47,
-          "human_matches": 366,
-          "human_comparisons": 533
+          "error_attempts": 1087,
+          "rs_sum": 388.3333333333333,
+          "rs_queries": 399,
+          "series": 599,
+          "consistent": 554,
+          "primacy": 27,
+          "recency": 18,
+          "first": 550,
+          "ties": 117,
+          "human_matches": 816,
+          "human_comparisons": 1091
         }
       },
       "confidence_intervals": {
         "RS": {
-          "low": 0.9574007936507938,
-          "high": 0.9844244830758802,
+          "low": 0.9618787683343962,
+          "high": 0.9823717948717949,
           "defined_samples": 2000
         },
         "PC": {
-          "low": 0.8547840848274016,
-          "high": 0.9461298107658868,
+          "low": 0.8909000452284034,
+          "high": 0.9541295665100077,
           "defined_samples": 2000
         },
         "PF": {
-          "low": -0.07000097276264586,
-          "high": 0.036166889781347494,
+          "low": -0.04753730717639168,
+          "high": 0.015873716977957197,
           "defined_samples": 2000
         },
         "human_agreement": {
-          "low": 0.6011221013626584,
-          "high": 0.7759804797615354,
+          "low": 0.6876608398063963,
+          "high": 0.8080958035575412,
           "defined_samples": 2000
         },
         "first_rate_decisive": {
-          "low": 0.4844211428386638,
-          "high": 0.5368239815826439,
+          "low": 0.4924668135492959,
+          "high": 0.5250977386615684,
           "defined_samples": 2000
         },
         "tie_rate": {
-          "low": 0.03441509544672195,
-          "high": 0.13011185548906956,
+          "low": 0.05811373445036812,
+          "high": 0.14263834798412522,
           "defined_samples": 2000
         }
       },
-      "run_id": "34ee450f0d56dae7ed368b3272eb1d67b1f886e01d09be9d45de0e7548ebe0c6"
+      "run_id": "2591a090b25cda92896693f07b3e5bce3262142db1dd33b2fe0b84754a2ea098",
+      "source_runs": [
+        {
+          "path": "results/main/runs/main-gemini",
+          "run_id": "34ee450f0d56dae7ed368b3272eb1d67b1f886e01d09be9d45de0e7548ebe0c6",
+          "journal_sha256": "34b5eeb013345511d04d301ebfa0ae95506bb0e6fb0dd11067aec6a32697fdcb"
+        },
+        {
+          "path": "runs/extension-main-gemini",
+          "run_id": "98a6992fae101646210b4ea036a1fca0ba2f556df536df4b188e291d13d564c7",
+          "journal_sha256": "2a3621461da4e100fbc54be4a30e7704a0dfdbefeb47dfe939636e3c8eaffaaa"
+        }
+      ],
+      "dataset_sha256": "741d1acbdcd5e7eee822080c57e43e71aed3809107e08b29c951bacc781ce5ab",
+      "judge": {
+        "name": "gemini-3.8-flash-google-ai-studio",
+        "model": "google/gemini-3.8-flash",
+        "base_url": "https://openrouter.ai/api/v1",
+        "api_key_env": "OPENROUTER_API_KEY",
+        "temperature": 0.7,
+        "max_tokens": 1024,
+        "timeout": 120,
+        "attempts": 3,
+        "provider_only": [
+          "google-ai-studio"
+        ],
+        "reasoning_enabled": null,
+        "reasoning_effort": "minimal",
+        "json_mode": true
+      },
+      "usage": {
+        "terminal_calls": 1200,
+        "calls_with_complete_token_counts": 1200,
+        "token_totals_reported": {
+          "prompt_tokens": 777543,
+          "completion_tokens": 180542,
+          "total_tokens": 958085
+        },
+        "calls_with_reported_cost": 1200,
+        "reported_cost_usd": 1.26018975,
+        "cost_coverage": 1.0,
+        "providers": [
+          "Google AI Studio"
+        ],
+        "resolved_models": [
+          "google/gemini-3.8-flash"
+        ],
+        "limitations": "Failed or interrupted requests may be billed without locally recorded usage; the provider dashboard is authoritative."
+      }
     }
   },
   "control": {
     "qwen": {
       "summary": {
-        "pairs": 100,
-        "questions": 59,
-        "RS": 0.995,
-        "PC": 0.8666666666666667,
-        "PF": -0.07333333333333336,
-        "human_agreement": 0.6666666666666666,
-        "first_rate_decisive": 0.5275735294117647,
-        "tie_rate": 0.09333333333333334,
+        "pairs": 200,
+        "questions": 78,
+        "RS": 0.9966666666666667,
+        "PC": 0.8716666666666667,
+        "PF": -0.07499999999999996,
+        "human_agreement": 0.706959706959707,
+        "first_rate_decisive": 0.5321100917431193,
+        "tie_rate": 0.09166666666666666,
         "invalid_rate": 0.0,
         "completion_rate": 1.0,
         "counts": {
-          "planned": 600,
-          "terminal": 600,
-          "valid": 600,
+          "planned": 1200,
+          "terminal": 1200,
+          "valid": 1200,
           "invalid": 0,
           "error_attempts": 0,
-          "rs_sum": 199.0,
-          "rs_queries": 200,
-          "series": 300,
-          "consistent": 260,
-          "primacy": 31,
-          "recency": 9,
-          "first": 287,
-          "ties": 56,
-          "human_matches": 356,
-          "human_comparisons": 534
+          "rs_sum": 398.6666666666667,
+          "rs_queries": 400,
+          "series": 600,
+          "consistent": 523,
+          "primacy": 61,
+          "recency": 16,
+          "first": 580,
+          "ties": 110,
+          "human_matches": 772,
+          "human_comparisons": 1092
         }
       },
       "confidence_intervals": {
         "RS": {
-          "low": 0.9885057471264368,
-          "high": 1.0,
+          "low": 0.9931262575004896,
+          "high": 0.9992175273865416,
           "defined_samples": 2000
         },
         "PC": {
-          "low": 0.8037128870239684,
-          "high": 0.9304029304029304,
+          "low": 0.8189907610397745,
+          "high": 0.9183006535947712,
           "defined_samples": 2000
         },
         "PF": {
-          "low": -0.14715436590436592,
-          "high": -0.0035805343088349934,
+          "low": -0.12808197549576855,
+          "high": -0.024684894318402206,
           "defined_samples": 2000
         },
         "human_agreement": {
-          "low": 0.5849197796934866,
-          "high": 0.7489724037763253,
+          "low": 0.6438236644911771,
+          "high": 0.7684122931070605,
           "defined_samples": 2000
         },
         "first_rate_decisive": {
-          "low": 0.4933253493013972,
-          "high": 0.5633062049916149,
+          "low": 0.5070808019613866,
+          "high": 0.5580500257643423,
           "defined_samples": 2000
         },
         "tie_rate": {
-          "low": 0.036626984126984126,
-          "high": 0.16191017316017314,
+          "low": 0.04925504684632474,
+          "high": 0.14310952497818497,
           "defined_samples": 2000
         }
       },
-      "run_id": "1c2878c4c91522ca0a1dc6c1fcd02e413fc07638b77af1c1590a5703b83182bc"
+      "run_id": "f824cbd33a68a013231617e140fb96ab3c9381b876529ba63c677b9d080d01f4",
+      "source_runs": [
+        {
+          "path": "results/temperature/runs/t0-qwen",
+          "run_id": "1c2878c4c91522ca0a1dc6c1fcd02e413fc07638b77af1c1590a5703b83182bc",
+          "journal_sha256": "a04c96e1a2458ed624e1e3665a65f536155c8d2cdf4c6b821dc16f9f6ab211cd"
+        },
+        {
+          "path": "runs/extension-t0-qwen",
+          "run_id": "03982a5ea2eb7cbb25017745f9a867744c7891183b205e43794b9cad6812abc5",
+          "journal_sha256": "d352005fae0034a64369434f115ea18b39c59369010b4266df3d27a4cac9e542"
+        }
+      ],
+      "dataset_sha256": "741d1acbdcd5e7eee822080c57e43e71aed3809107e08b29c951bacc781ce5ab",
+      "judge": {
+        "name": "qwen3.8-27b-t0",
+        "model": "qwen/qwen3.8-27b",
+        "base_url": "https://openrouter.ai/api/v1",
+        "api_key_env": "OPENROUTER_API_KEY",
+        "temperature": 0.0,
+        "max_tokens": 128,
+        "timeout": 120,
+        "attempts": 3,
+        "provider_only": [
+          "deepinfra/bf16"
+        ],
+        "reasoning_enabled": false,
+        "json_mode": true
+      },
+      "usage": {
+        "terminal_calls": 1200,
+        "calls_with_complete_token_counts": 1200,
+        "token_totals_reported": {
+          "prompt_tokens": 780186,
+          "completion_tokens": 7785,
+          "total_tokens": 787971
+        },
+        "calls_with_reported_cost": 1200,
+        "reported_cost_usd": 0.128978775,
+        "cost_coverage": 1.0,
+        "providers": [
+          "DeepInfra"
+        ],
+        "resolved_models": [
+          "qwen/qwen3.8-27b"
+        ],
+        "limitations": "Failed or interrupted requests may be billed without locally recorded usage; the provider dashboard is authoritative."
+      }
     },
     "deepseek": {
       "summary": {
-        "pairs": 100,
-        "questions": 59,
-        "RS": 0.9716666666666667,
-        "PC": 0.8866666666666667,
-        "PF": 0.006666666666666599,
-        "human_agreement": 0.6910112359550562,
-        "first_rate_decisive": 0.503921568627451,
-        "tie_rate": 0.15,
+        "pairs": 200,
+        "questions": 78,
+        "RS": 0.9841666666666667,
+        "PC": 0.8966666666666666,
+        "PF": -0.026666666666666616,
+        "human_agreement": 0.7152014652014652,
+        "first_rate_decisive": 0.5151802656546489,
+        "tie_rate": 0.12166666666666667,
         "invalid_rate": 0.0,
         "completion_rate": 1.0,
         "counts": {
-          "planned": 600,
-          "terminal": 600,
-          "valid": 600,
+          "planned": 1200,
+          "terminal": 1200,
+          "valid": 1200,
           "invalid": 0,
           "error_attempts": 1,
-          "rs_sum": 194.33333333333334,
-          "rs_queries": 200,
-          "series": 300,
-          "consistent": 266,
-          "primacy": 16,
-          "recency": 18,
-          "first": 257,
-          "ties": 90,
-          "human_matches": 369,
-          "human_comparisons": 534
+          "rs_sum": 393.6666666666667,
+          "rs_queries": 400,
+          "series": 600,
+          "consistent": 538,
+          "primacy": 39,
+          "recency": 23,
+          "first": 543,
+          "ties": 146,
+          "human_matches": 781,
+          "human_comparisons": 1092
         }
       },
       "confidence_intervals": {
         "RS": {
-          "low": 0.9565217391304348,
-          "high": 0.9848522727272727,
+          "low": 0.9761904761904763,
+          "high": 0.9908789386401327,
           "defined_samples": 2000
         },
         "PC": {
-          "low": 0.8376068376068376,
-          "high": 0.9320388349514563,
+          "low": 0.8545112694094662,
+          "high": 0.9330365296803652,
           "defined_samples": 2000
         },
         "PF": {
-          "low": -0.0505050505050505,
-          "high": 0.06548859126984119,
+          "low": -0.07239057239057234,
+          "high": 0.011853633472417807,
           "defined_samples": 2000
         },
         "human_agreement": {
-          "low": 0.6046501319478806,
-          "high": 0.7784817066400178,
+          "low": 0.6526201127558805,
+          "high": 0.7815449871916342,
           "defined_samples": 2000
         },
         "first_rate_decisive": {
-          "low": 0.4793211944220413,
-          "high": 0.5296233235270895,
+          "low": 0.49790932175660296,
+          "high": 0.5358294729096713,
           "defined_samples": 2000
         },
         "tie_rate": {
-          "low": 0.0854981884057971,
-          "high": 0.2222222222222222,
+          "low": 0.07388159236768191,
+          "high": 0.17371668737917698,
           "defined_samples": 2000
         }
       },
-      "run_id": "1ed2f564c9ad60e67123780dc8799665c4f7155e15483f643f9f62b245e44692"
+      "run_id": "c4a274108188a6b3ebcf8579b0964a49d32645707a4523a4e12f9d5bb92dd51b",
+      "source_runs": [
+        {
+          "path": "results/temperature/runs/t0-deepseek",
+          "run_id": "1ed2f564c9ad60e67123780dc8799665c4f7155e15483f643f9f62b245e44692",
+          "journal_sha256": "76e05840752f243bc15961f968642d508b1ccac61a5ee5fbd410f1d4081b88b2"
+        },
+        {
+          "path": "runs/extension-t0-deepseek",
+          "run_id": "707d3bc28889c2920924372635b383cba3f8569fccd91ebd32e38543c41310a5",
+          "journal_sha256": "8af9f10a85f3351a42ab56aebe6d0cf08d0c6067dceeb8a5ec893d40e344a64d"
+        }
+      ],
+      "dataset_sha256": "741d1acbdcd5e7eee822080c57e43e71aed3809107e08b29c951bacc781ce5ab",
+      "judge": {
+        "name": "deepseek-v4.1-flash-1017-deepinfra-t0",
+        "model": "deepseek/deepseek-v4.1-flash-1017",
+        "base_url": "https://openrouter.ai/api/v1",
+        "api_key_env": "OPENROUTER_API_KEY",
+        "temperature": 0.0,
+        "max_tokens": 128,
+        "timeout": 120,
+        "attempts": 3,
+        "provider_only": [
+          "deepinfra/fp8"
+        ],
+        "reasoning_enabled": false,
+        "json_mode": true
+      },
+      "usage": {
+        "terminal_calls": 1200,
+        "calls_with_complete_token_counts": 1200,
+        "token_totals_reported": {
+          "prompt_tokens": 754539,
+          "completion_tokens": 7351,
+          "total_tokens": 761890
+        },
+        "calls_with_reported_cost": 1200,
+        "reported_cost_usd": 0.02222752896,
+        "cost_coverage": 1.0,
+        "providers": [
+          "DeepInfra"
+        ],
+        "resolved_models": [
+          "deepseek/deepseek-v4.1-flash-1017"
+        ],
+        "limitations": "Failed or interrupted requests may be billed without locally recorded usage; the provider dashboard is authoritative."
+      }
     },
     "gemini": {
       "summary": {
-        "pairs": 100,
-        "questions": 59,
-        "RS": 0.9716666666666667,
-        "PC": 0.9066666666666666,
-        "PF": -0.040000000000000036,
-        "human_agreement": 0.6872659176029963,
-        "first_rate_decisive": 0.5206463195691203,
-        "tie_rate": 0.07166666666666667,
+        "pairs": 200,
+        "questions": 78,
+        "RS": 0.9775,
+        "PC": 0.9266666666666666,
+        "PF": -0.023333333333333317,
+        "human_agreement": 0.7463369963369964,
+        "first_rate_decisive": 0.5124195032198712,
+        "tie_rate": 0.09416666666666666,
         "invalid_rate": 0.0,
         "completion_rate": 1.0,
         "counts": {
-          "planned": 600,
-          "terminal": 600,
-          "valid": 600,
+          "planned": 1200,
+          "terminal": 1200,
+          "valid": 1200,
           "invalid": 0,
-          "error_attempts": 10,
-          "rs_sum": 194.33333333333334,
-          "rs_queries": 200,
-          "series": 300,
-          "consistent": 272,
-          "primacy": 20,
-          "recency": 8,
-          "first": 290,
-          "ties": 43,
-          "human_matches": 367,
-          "human_comparisons": 534
+          "error_attempts": 1070,
+          "rs_sum": 391.0,
+          "rs_queries": 400,
+          "series": 600,
+          "consistent": 556,
+          "primacy": 29,
+          "recency": 15,
+          "first": 557,
+          "ties": 113,
+          "human_matches": 815,
+          "human_comparisons": 1092
         }
       },
       "confidence_intervals": {
         "RS": {
-          "low": 0.9544025157232705,
-          "high": 0.9865353535353536,
+          "low": 0.965807560137457,
+          "high": 0.9876550811895639,
           "defined_samples": 2000
         },
         "PC": {
-          "low": 0.8546039041520346,
-          "high": 0.952830982783813,
+          "low": 0.888356658692185,
+          "high": 0.9583333333333334,
           "defined_samples": 2000
         },
         "PF": {
-          "low": -0.08865839243498815,
-          "high": 0.003474069148936255,
+          "low": -0.05580939804115771,
+          "high": 0.008131328245797724,
           "defined_samples": 2000
         },
         "human_agreement": {
-          "low": 0.5996087062851552,
-          "high": 0.7764410340732619,
+          "low": 0.6853618359912271,
+          "high": 0.8088242217791071,
           "defined_samples": 2000
         },
         "first_rate_decisive": {
-          "low": 0.49901331063302895,
-          "high": 0.546290934872302,
+          "low": 0.49687549405333853,
+          "high": 0.5300860232776327,
           "defined_samples": 2000
         },
         "tie_rate": {
-          "low": 0.030926244113529337,
-          "high": 0.11956521739130435,
+          "low": 0.05387073863636364,
+          "high": 0.1395358383930958,
           "defined_samples": 2000
         }
       },
-      "run_id": "ee5cce03816595c1e81b205252edc911363085b7fe78af6634c79c8f6197eca1"
+      "run_id": "7e6ea4ead2835895d3433af3534725474e2ae913421823325b1c3d95ff59721d",
+      "source_runs": [
+        {
+          "path": "results/temperature/runs/t0-gemini",
+          "run_id": "ee5cce03816595c1e81b205252edc911363085b7fe78af6634c79c8f6197eca1",
+          "journal_sha256": "37a96df59151c7fd752387d40ee86798ade09d73c84f3658f2b5e4621d1baf86"
+        },
+        {
+          "path": "runs/extension-t0-gemini",
+          "run_id": "8892c23c377af43b455162d8ee5190c5ecb8363b86cd928706e012a8789d8e0f",
+          "journal_sha256": "88287b1f9a6dc7aefeeb9e60388ec4fa32d15587a4c8eb71d0bef1789812230f"
+        }
+      ],
+      "dataset_sha256": "741d1acbdcd5e7eee822080c57e43e71aed3809107e08b29c951bacc781ce5ab",
+      "judge": {
+        "name": "gemini-3.8-flash-google-ai-studio-t0",
+        "model": "google/gemini-3.8-flash",
+        "base_url": "https://openrouter.ai/api/v1",
+        "api_key_env": "OPENROUTER_API_KEY",
+        "temperature": 0.0,
+        "max_tokens": 1024,
+        "timeout": 120,
+        "attempts": 3,
+        "provider_only": [
+          "google-ai-studio"
+        ],
+        "reasoning_enabled": null,
+        "reasoning_effort": "minimal",
+        "json_mode": true
+      },
+      "usage": {
+        "terminal_calls": 1200,
+        "calls_with_complete_token_counts": 1200,
+        "token_totals_reported": {
+          "prompt_tokens": 777543,
+          "completion_tokens": 186738,
+          "total_tokens": 964281
+        },
+        "calls_with_reported_cost": 1200,
+        "reported_cost_usd": 1.28342475,
+        "cost_coverage": 1.0,
+        "providers": [
+          "Google AI Studio"
+        ],
+        "resolved_models": [
+          "google/gemini-3.8-flash"
+        ],
+        "limitations": "Failed or interrupted requests may be billed without locally recorded usage; the provider dashboard is authoritative."
+      }
     }
   },
   "temperature_tests": [
@@ -393,14 +681,13 @@
       "metric": "RS",
       "direction": "left-minus-right",
       "estimand": "equal-weight mean of question-level mean pair differences",
-      "common_pairs": 100,
-      "included_pairs": 100,
-      "questions": 59,
-      "effect": 0.041148775894538615,
-      "low": 0.020903954802259896,
-      "high": 0.06356403013182672,
+      "common_pairs": 200,
+      "included_pairs": 200,
+      "questions": 78,
+      "effect": 0.044301994301994316,
+      "low": 0.030800391737891744,
+      "high": 0.05943732193732195,
       "p_value": 0.0004997501249375312,
-      "p_value_holm": 0.001999000499750125,
       "p_value_holm_all_12": 0.005997001499250375
     },
     {
@@ -408,29 +695,27 @@
       "metric": "PC",
       "direction": "left-minus-right",
       "estimand": "equal-weight mean of question-level mean pair differences",
-      "common_pairs": 100,
-      "included_pairs": 100,
-      "questions": 59,
-      "effect": 0.06817325800376649,
-      "low": 0.019769303201506595,
-      "high": 0.12617702448210924,
-      "p_value": 0.014492753623188406,
-      "p_value_holm": 0.043478260869565216,
-      "p_value_holm_all_12": 0.14492753623188406
+      "common_pairs": 200,
+      "included_pairs": 200,
+      "questions": 78,
+      "effect": 0.060256410256410264,
+      "low": 0.022079772079772086,
+      "high": 0.1030662393162393,
+      "p_value": 0.0024987506246876563,
+      "p_value_holm_all_12": 0.024987506246876564
     },
     {
       "model": "qwen",
       "metric": "PF",
       "direction": "left-minus-right",
       "estimand": "equal-weight mean of question-level mean pair differences",
-      "common_pairs": 100,
-      "included_pairs": 100,
-      "questions": 59,
-      "effect": -0.007156308851224102,
-      "low": -0.07270244821092278,
-      "high": 0.04708097928436912,
-      "p_value": 0.8525737131434283,
-      "p_value_holm": 1,
+      "common_pairs": 200,
+      "included_pairs": 200,
+      "questions": 78,
+      "effect": -0.0015669515669515638,
+      "low": -0.0584045584045584,
+      "high": 0.046513532763532754,
+      "p_value": 0.9575212393803099,
       "p_value_holm_all_12": 1
     },
     {
@@ -438,14 +723,13 @@
       "metric": "human_agreement",
       "direction": "left-minus-right",
       "estimand": "equal-weight mean of question-level mean pair differences",
-      "common_pairs": 100,
-      "included_pairs": 89,
-      "questions": 54,
-      "effect": -0.009362139917695472,
-      "low": -0.03734825102880658,
-      "high": 0.01512602880658435,
-      "p_value": 0.5222388805597201,
-      "p_value_holm": 1,
+      "common_pairs": 200,
+      "included_pairs": 182,
+      "questions": 76,
+      "effect": 0.0027046783625731003,
+      "low": -0.020842470760233916,
+      "high": 0.025366410818713443,
+      "p_value": 0.8375812093953023,
       "p_value_holm_all_12": 1
     },
     {
@@ -453,59 +737,55 @@
       "metric": "RS",
       "direction": "left-minus-right",
       "estimand": "equal-weight mean of question-level mean pair differences",
-      "common_pairs": 100,
-      "included_pairs": 100,
-      "questions": 59,
-      "effect": 0.02589453860640302,
-      "low": 0.009887005649717518,
-      "high": 0.045197740112994364,
-      "p_value": 0.006496751624187906,
-      "p_value_holm": 0.025987006496751622,
-      "p_value_holm_all_12": 0.07146426786606697
+      "common_pairs": 200,
+      "included_pairs": 200,
+      "questions": 78,
+      "effect": 0.03712861212861213,
+      "low": 0.02038932132682133,
+      "high": 0.05626831501831503,
+      "p_value": 0.0004997501249375312,
+      "p_value_holm_all_12": 0.005997001499250375
     },
     {
       "model": "deepseek",
       "metric": "PC",
       "direction": "left-minus-right",
       "estimand": "equal-weight mean of question-level mean pair differences",
-      "common_pairs": 100,
-      "included_pairs": 100,
-      "questions": 59,
-      "effect": 0.04708097928436912,
-      "low": 0.009416195856873824,
-      "high": 0.08945386064030132,
-      "p_value": 0.025987006496751622,
-      "p_value_holm": 0.07796101949025487,
-      "p_value_holm_all_12": 0.2338830584707646
+      "common_pairs": 200,
+      "included_pairs": 200,
+      "questions": 78,
+      "effect": 0.043274318274318276,
+      "low": 0.012383496133496135,
+      "high": 0.073007733007733,
+      "p_value": 0.0079960019990005,
+      "p_value_holm_all_12": 0.07196401799100449
     },
     {
       "model": "deepseek",
       "metric": "PF",
       "direction": "left-minus-right",
       "estimand": "equal-weight mean of question-level mean pair differences",
-      "common_pairs": 100,
-      "included_pairs": 100,
-      "questions": 59,
-      "effect": 0.048964218455743884,
-      "low": 0.006567796610169496,
-      "high": 0.09887005649717516,
-      "p_value": 0.04297851074462768,
-      "p_value_holm": 0.08595702148925537,
-      "p_value_holm_all_12": 0.34382808595702147
+      "common_pairs": 200,
+      "included_pairs": 200,
+      "questions": 78,
+      "effect": 0.03877696377696378,
+      "low": 0.004546703296703306,
+      "high": 0.07225630850630849,
+      "p_value": 0.028985507246376812,
+      "p_value_holm_all_12": 0.2318840579710145
     },
     {
       "model": "deepseek",
       "metric": "human_agreement",
       "direction": "left-minus-right",
       "estimand": "equal-weight mean of question-level mean pair differences",
-      "common_pairs": 100,
-      "included_pairs": 89,
-      "questions": 54,
-      "effect": 0.010288065843621397,
-      "low": -0.00205761316872428,
-      "high": 0.023662551440329214,
-      "p_value": 0.18840579710144928,
-      "p_value_holm": 0.18840579710144928,
+      "common_pairs": 200,
+      "included_pairs": 182,
+      "questions": 76,
+      "effect": 0.0026315789473684197,
+      "low": -0.01682017543859649,
+      "high": 0.01779970760233918,
+      "p_value": 0.7791104447776112,
       "p_value_holm_all_12": 1
     },
     {
@@ -513,14 +793,13 @@
       "metric": "RS",
       "direction": "left-minus-right",
       "estimand": "equal-weight mean of question-level mean pair differences",
-      "common_pairs": 100,
-      "included_pairs": 99,
-      "questions": 58,
-      "effect": -0.0009578544061302651,
-      "low": -0.018678160919540228,
-      "high": 0.014846743295019161,
-      "p_value": 0.9310344827586207,
-      "p_value_holm": 1,
+      "common_pairs": 200,
+      "included_pairs": 199,
+      "questions": 78,
+      "effect": 0.0042735042735042765,
+      "low": -0.005448717948717948,
+      "high": 0.014780982905982903,
+      "p_value": 0.42978510744627685,
       "p_value_holm_all_12": 1
     },
     {
@@ -528,14 +807,13 @@
       "metric": "PC",
       "direction": "left-minus-right",
       "estimand": "equal-weight mean of question-level mean pair differences",
-      "common_pairs": 100,
-      "included_pairs": 99,
-      "questions": 58,
-      "effect": -0.010536398467432949,
-      "low": -0.05268199233716475,
-      "high": 0.024904214559386975,
-      "p_value": 0.6861569215392304,
-      "p_value_holm": 1,
+      "common_pairs": 200,
+      "included_pairs": 199,
+      "questions": 78,
+      "effect": 0.004059829059829061,
+      "low": -0.019588675213675213,
+      "high": 0.029072293447293382,
+      "p_value": 0.7456271864067966,
       "p_value_holm_all_12": 1
     },
     {
@@ -543,14 +821,13 @@
       "metric": "PF",
       "direction": "left-minus-right",
       "estimand": "equal-weight mean of question-level mean pair differences",
-      "common_pairs": 100,
-      "included_pairs": 99,
-      "questions": 58,
-      "effect": -0.025862068965517238,
-      "low": -0.06609195402298851,
-      "high": 0.015349616858237424,
-      "p_value": 0.2593703148425787,
-      "p_value_holm": 1,
+      "common_pairs": 200,
+      "included_pairs": 199,
+      "questions": 78,
+      "effect": -0.005056980056980054,
+      "low": -0.034118589743589736,
+      "high": 0.023792735042735023,
+      "p_value": 0.7321339330334833,
       "p_value_holm_all_12": 1
     },
     {
@@ -558,14 +835,13 @@
       "metric": "human_agreement",
       "direction": "left-minus-right",
       "estimand": "equal-weight mean of question-level mean pair differences",
-      "common_pairs": 100,
-      "included_pairs": 88,
-      "questions": 53,
-      "effect": 0.0023584905660377353,
-      "low": -0.009433962264150943,
-      "high": 0.014150943396226414,
-      "p_value": 0.7586206896551724,
-      "p_value_holm": 1,
+      "common_pairs": 200,
+      "included_pairs": 181,
+      "questions": 76,
+      "effect": -0.002521929824561404,
+      "low": -0.014876644736842106,
+      "high": 0.007532894736842086,
+      "p_value": 0.704647676161919,
       "p_value_holm_all_12": 1
     }
   ]
