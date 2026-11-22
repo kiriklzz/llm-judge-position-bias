@@ -54,21 +54,21 @@ PRIMACY = \{("A", "A"), ("A", "TIE"), ("TIE", "A")\}\\
 RECENCY = \{("B", "B"), ("B", "TIE"), ("TIE", "B")\}
 \end{quote}
 
-\section{Пересчёт контроля T=1 и Llama}
+\section{Пересчёт сравнения трёх температур}
 
-Дополнительные данные находятся в \code{results/t1-control/}. Комплект содержит два плана, исходную выборку, шесть новых журналов, манифесты и контрольные суммы. Все 72 дополнительные парные проверки сохранены в \code{overview.json}, краткие таблицы - в \code{overview.md}. Повторный анализ не требует ключа:
+Данные серий T=1 и всех трёх температур Llama находятся в \code{results/t1-control/}. Комплект содержит два плана, исходную выборку, шесть новых журналов, манифесты и контрольные суммы. В \code{results/all-model-comparison/} сохранены 120 проверок общего попарного анализа: JSON со сводкой, CSV с эффектами, интервалами и p-значениями, а также описание выбранных семейств. Повторный анализ не требует ключа:
 
 \begin{quote}\SingleSpacing\small\ttfamily\raggedright
-python scripts/analyze\_temperature\_control.py \textbackslash\\
+python scripts/compare\_all\_models.py \textbackslash\\
 \hspace*{1em}--snapshot results/t1-control \textbackslash\\
-\hspace*{1em}--output artifacts/recheck-t1
+\hspace*{1em}--output artifacts/recheck-all-models
 \end{quote}
 
 Скрипт \code{scripts/temperature_control.py} без дополнительных параметров только проверяет и выводит план. Флаг \code{--run} включает обращения к API, а \code{--llama-temperatures} выбирает отдельный добор Llama при T=0 и T=0,7. Уже завершённые оценки пропускаются при повторном запуске.
 
-\section{Парные проверки исходных трёх судей}
+\section{Парные проверки всех судей и температур}
 
-В первой таблице Q - Qwen, D - DeepSeek, G - Gemini. Эффект равен левому значению минус правое. Во второй эффект равен T=0 минус T=0,7. Для каждой таблицы используется отдельная поправка на 12 проверок. Интервалы обычные, без поправки на множественность. Эффекты имеют одинаковый вес вопросов.
+В таблицах приведены p-значения после поправки Holm: 24 проверки для каждой температуры и 16 для каждой пары температур. Q - Qwen, D - DeepSeek, G - Gemini, L - Llama. Все четыре судьи участвуют по одинаковому правилу. Эффекты и обычные 95\%-интервалы сохранены в JSON и CSV общего анализа. Знак эффекта соответствует левому условию минус правое, вопросы имеют одинаковый вес.
 
 \input{my_folder/table-model-tests}
 \input{my_folder/table-temperature-tests}

@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-NAMES = {"qwen": "Qwen 27B", "deepseek": "DeepSeek Flash", "gemini": "Gemini Flash"}
+NAMES = {"qwen": "Qwen 27B", "deepseek": "DeepSeek Flash", "gemini": "Gemini Flash", "llama": "Llama 8B"}
 METRICS = ("RS", "PC", "PF", "human_agreement")
 
 
@@ -33,7 +33,7 @@ def write_table(name, caption, header, rows, columns):
 
 baseline = load("main-overview.json")
 control = load("temperature-overview.json")
-followup_path = ROOT / "data/t1-control.json"
+followup_path = ROOT / "data/all-model-comparison.json"
 followup = json.loads(followup_path.read_text()) if followup_path.exists() else None
 assert baseline["pairs"] == control["pairs"] == 200
 assert baseline["questions"] == control["questions"] == 78
@@ -62,24 +62,30 @@ if followup:
             for row in followup["metrics"] if row["temperature"] == 1]
     write_table("table-t1.tex", "Метрики при T=1", ["Модель", "RS", "PC", "PF", "HA"], rows, "lrrrr")
 
-for filename, tests, label in [
-    ("table-model-tests.tex", baseline["paired_comparisons"], "Сравнение моделей"),
-    ("table-temperature-tests.tex", control["paired_tests"], "Контроль температуры"),
-]:
-    rows = []
-    for test in tests:
-        if "model" in test:
-            name = NAMES[test["model"]]
+short_names = {"qwen": "Q", "deepseek": "D", "gemini": "G", "llama": "L"}
+model_rows, temperature_rows = [], []
+for family, comparisons in followup["comparisons"].items():
+    grouped = {}
+    for test in comparisons:
+        key = ((test["temperature"], test["left_model"], test["right_model"])
+               if "left_model" in test else
+               (test["left_temperature"], test["right_temperature"], test["model"]))
+        grouped.setdefault(key, {})[test["metric"]] = test["p_holm"]
+    for key, values in grouped.items():
+        probabilities = [num(values[m], 4) if values[m] is not None else "-" for m in METRICS]
+        if family.startswith("models_"):
+            temperature, left, right = key
+            model_rows.append([format(temperature, "g").replace(".", ","),
+                               short_names[left] + " - " + short_names[right], *probabilities])
         else:
-            short = lambda s: "Q" if s.startswith("qwen") else ("D" if s.startswith("deepseek") else "G")
-            name = short(test["left"]) + " - " + short(test["right"])
-        metric = "HA" if test["metric"] == "human_agreement" else test["metric"]
-        assert 0 <= test["p_value_holm_all_12"] <= 1
-        rows.append([name, metric, num(test["effect"], 4, True),
-                     "[" + num(test["low"], 4) + "; " + num(test["high"], 4) + "]",
-                     num(test["p_value_holm_all_12"], 4)])
-    write_table(filename, label + ": парные эффекты и поправка Holm",
-                ["Сравнение", "Метрика", r"$\Delta$", r"95\%-интервал", r"$p_{Holm}$"], rows, "llrrr")
+            left, right, name = key
+            label = format(left, "g").replace(".", ",") + " - " + format(right, "g").replace(".", ",")
+            temperature_rows.append([label, NAMES[name], *probabilities])
+headers = [r"$p_{RS}$", r"$p_{PC}$", r"$p_{PF}$", r"$p_{HA}$"]
+write_table("table-model-tests.tex", "Все пары судей: p-значения после Holm на 24 проверки при каждой температуре",
+            ["T", "Судьи", *headers], model_rows, "llrrrr")
+write_table("table-temperature-tests.tex", "Все пары температур: p-значения после Holm на 16 проверок для каждой пары",
+            ["Температуры", "Судья", *headers], temperature_rows, "llrrrr")
 
 aggregation = load("aggregation.json")
 rows = []

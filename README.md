@@ -28,8 +28,8 @@ Gemini 3.8 Flash и Llama-3.1-8B Instruct через OpenRouter. Каждая м
 
 При T=1 Qwen использует DeepInfra FP8 вместо прежнего BF16: старый маршрут
 стал недоступен. В этом сравнении эффект температуры не отделён от смены
-численного формата. Поправка Holm применяется отдельно к каждой заявленной
-семье проверок. Дополнительные планы сохранены рядом с результатами.
+численного формата. Все шесть пар судей сравниваются при каждой температуре: Holm на 24 проверки.
+Для каждой пары температур сравниваются все четыре судьи: Holm на 16 проверок. Исходные планы серий и спецификация общего анализа сохранены рядом с результатами.
 
 Сначала проверили 100 пар, затем добавили ещё 100. План добора зафиксирован
 до новых запросов, но само решение о расширении принято после просмотра
@@ -41,7 +41,8 @@ Gemini 3.8 Flash и Llama-3.1-8B Instruct через OpenRouter. Каждая м
 - [Первые 100 пар, T=0,7](results/main/README.md).
 - [Контроль на тех же парах, T=0](results/temperature/README.md).
 - [Новые 100 и общие 200 пар](results/extension-200/overview.md).
-- [Контроль T=1 и Llama при трёх температурах](results/t1-control/overview.md).
+- [Исходные журналы и планы серий (архив)](results/t1-control/overview.md).
+- [Все пары судей и температур](results/all-model-comparison/overview.md).
 - [Отчёт](report/report.pdf) и [его исходник](report/main.tex).
 - [Презентация](presentation/slides.pdf), [текст выступления](presentation/speaker-notes.pdf)
   и [исходник](presentation/main.tex).
@@ -73,10 +74,10 @@ python scripts/analyze_extension.py --snapshot results/extension-200 --output ar
 Результат появится в `artifacts/recheck-extension/`: сводки JSON,
 показатели пар в CSV, таблицы Markdown и графики.
 
-Дополнительный контроль пересчитывается без API:
+Сравнение трёх температур пересчитывается без API:
 
 ```bash
-python scripts/analyze_temperature_control.py --snapshot results/t1-control --output artifacts/recheck-t1
+python scripts/compare_all_models.py --snapshot results/t1-control --output artifacts/recheck-all-models
 ```
 
 ## Новый запуск через API
