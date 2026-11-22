@@ -33,6 +33,8 @@ def write_table(name, caption, header, rows, columns):
 
 baseline = load("main-overview.json")
 control = load("temperature-overview.json")
+followup_path = ROOT / "data/t1-control.json"
+followup = json.loads(followup_path.read_text()) if followup_path.exists() else None
 assert baseline["pairs"] == control["pairs"] == 200
 assert baseline["questions"] == control["questions"] == 78
 assert len(baseline["paired_comparisons"]) == len(control["paired_tests"]) == 12
@@ -44,7 +46,21 @@ for filename, caption, summaries in [
 ]:
     rows = [[NAMES[name], percent(s["RS"]), percent(s["PC"]),
              num(s["PF"]), percent(s["human_agreement"])] for name, s in summaries.items()]
+    if followup:
+        temperature = .7 if filename == "table-baseline.tex" else 0
+        for row in followup["metrics"]:
+            if row["model"] == "Llama 3.1 8B" and row["temperature"] == temperature:
+                rows.append([row["model"], percent(row["RS"]), percent(row["PC"]),
+                             num(row["PF"]), percent(row["human_agreement"])])
+        caption = "Метрики при T=" + ("0,7" if temperature else "0")
     write_table(filename, caption, ["Модель", "RS", "PC", "PF", "HA"], rows, "lrrrr")
+
+if followup:
+    rows = [[row["model"] + (" (FP8)" if row["model"].startswith("Qwen") else ""),
+             percent(row["RS"]), percent(row["PC"]), num(row["PF"]),
+             percent(row["human_agreement"])]
+            for row in followup["metrics"] if row["temperature"] == 1]
+    write_table("table-t1.tex", "Метрики при T=1", ["Модель", "RS", "PC", "PF", "HA"], rows, "lrrrr")
 
 for filename, tests, label in [
     ("table-model-tests.tex", baseline["paired_comparisons"], "Сравнение моделей"),

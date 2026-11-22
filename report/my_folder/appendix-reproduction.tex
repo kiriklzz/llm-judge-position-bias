@@ -54,7 +54,19 @@ PRIMACY = \{("A", "A"), ("A", "TIE"), ("TIE", "A")\}\\
 RECENCY = \{("B", "B"), ("B", "TIE"), ("TIE", "B")\}
 \end{quote}
 
-\section{Полные результаты парных проверок}
+\section{Пересчёт контроля T=1 и Llama}
+
+Дополнительные данные находятся в \code{results/t1-control/}. Комплект содержит два плана, исходную выборку, шесть новых журналов, манифесты и контрольные суммы. Все 72 дополнительные парные проверки сохранены в \code{overview.json}, краткие таблицы - в \code{overview.md}. Повторный анализ не требует ключа:
+
+\begin{quote}\SingleSpacing\small\ttfamily\raggedright
+python scripts/analyze\_temperature\_control.py \textbackslash\\
+\hspace*{1em}--snapshot results/t1-control \textbackslash\\
+\hspace*{1em}--output artifacts/recheck-t1
+\end{quote}
+
+Скрипт \code{scripts/temperature_control.py} без дополнительных параметров только проверяет и выводит план. Флаг \code{--run} включает обращения к API, а \code{--llama-temperatures} выбирает отдельный добор Llama при T=0 и T=0,7. Уже завершённые оценки пропускаются при повторном запуске.
+
+\section{Парные проверки исходных трёх судей}
 
 В первой таблице Q - Qwen, D - DeepSeek, G - Gemini. Эффект равен левому значению минус правое. Во второй эффект равен T=0 минус T=0,7. Для каждой таблицы используется отдельная поправка на 12 проверок. Интервалы обычные, без поправки на множественность. Эффекты имеют одинаковый вес вопросов.
 
