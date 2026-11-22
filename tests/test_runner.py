@@ -2,6 +2,8 @@ import contextlib
 import io
 import json
 import tempfile
+import threading
+import time
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -54,6 +56,32 @@ class RunnerTests(unittest.TestCase):
         manifest, pairs, records = inspect_run(self.output)
         self.assertEqual(len(records), 12)
         self.assertEqual(len({record["trial_id"] for record in records}), 12)
+
+    def test_parallel_calls_share_limit_and_resume_without_duplicate_records(self):
+        class SlowJudge:
+            def __init__(self):
+                self.lock = threading.Lock()
+                self.active = self.peak = 0
+
+            def evaluate(self, messages):
+                with self.lock:
+                    self.active += 1
+                    self.peak = max(self.peak, self.active)
+                time.sleep(.01)
+                with self.lock:
+                    self.active -= 1
+                return {"text": '{"winner":"A"}', "usage": {}}
+
+        judge = SlowJudge()
+        first = self.execute(judge=judge, workers=4, max_calls=5)
+        self.assertEqual(first["calls"], 5)
+        self.assertGreater(judge.peak, 1)
+        second = self.execute(judge=judge, workers=4)
+        self.assertEqual(second["calls"], 7)
+        _, _, records = inspect_run(self.output)
+        self.assertEqual(len(records), 12)
+        self.assertEqual(len({r["trial_id"] for r in records}), 12)
+        self.assertEqual(self.execute(judge=judge, workers=4)["calls"], 0)
 
     def test_invalid_verdict_is_not_retried(self):
         judge = TestJudge(invalid=True)

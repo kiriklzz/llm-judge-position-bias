@@ -1,6 +1,8 @@
-"""Resumable sequential execution with an immutable manifest and durable attempts."""
+"""Resumable execution with an immutable manifest and durable attempts."""
 
 import time
+import threading
+from concurrent.futures import ThreadPoolExecutor
 from collections import Counter
 from dataclasses import asdict
 from datetime import datetime, timezone
@@ -59,7 +61,9 @@ def check_records(records, trials):
 
 
 def run(dataset_path, config_path, directory, repeats=3, seed=42, max_calls=None,
-        retry_errors=False, judge=None, sleep=time.sleep):
+        retry_errors=False, judge=None, sleep=time.sleep, workers=1):
+    if type(workers) is not int or workers < 1:
+        raise ValueError("workers must be positive")
     dataset = read_json(dataset_path)
     pairs = load_pairs(dataset)
     config = JudgeConfig(**read_json(config_path))
@@ -92,42 +96,68 @@ def run(dataset_path, config_path, directory, repeats=3, seed=42, max_calls=None
         by_id = {pair.pair_id: pair for pair in pairs}
         attempts = Counter(record["trial_id"] for record in records)
         calls = 0
-        for trial in pending:
+        lock = threading.Lock()
+        stopped = threading.Event()
+
+        def execute(trial):
+            nonlocal calls
             prompt = messages(by_id[trial.pair_id], trial.order)
             for retry in range(config.attempts):
-                if max_calls is not None and calls >= max_calls:
-                    return {"planned": len(plan), "terminal": len(terminal), "calls": calls}
-                calls += 1
-                attempts[trial.trial_id] += 1
+                with lock:
+                    if stopped.is_set() or (max_calls is not None and calls >= max_calls):
+                        return
+                    calls += 1
+                    call_number = calls
+                    attempts[trial.trial_id] += 1
+                    attempt = attempts[trial.trial_id]
                 start = time.monotonic()
                 record = {
-                    **asdict(trial),
-                    "trial_id": trial.trial_id,
-                    "run_id": manifest["run_id"],
-                    "attempt": attempts[trial.trial_id],
-                    "started_at": utc_now(),
-                    "messages": prompt,
+                    **asdict(trial), "trial_id": trial.trial_id,
+                    "run_id": manifest["run_id"], "attempt": attempt,
+                    "started_at": utc_now(), "messages": prompt,
                 }
                 try:
                     response = judge.evaluate(prompt)
                 except ProviderError as error:
                     record.update(status="error", error=error.code, retryable=error.retryable)
                     record["elapsed_seconds"] = time.monotonic() - start
-                    append_record(directory / "judgments.jsonl", record)
-                    print(f"{calls}: {trial.trial_id} error={error.code}", flush=True)
+                    with lock:
+                        append_record(directory / "judgments.jsonl", record)
+                    print(f"{call_number}: {trial.trial_id} error={error.code}", flush=True)
                     if not error.retryable:
+                        stopped.set()
                         raise ValueError(f"Provider rejected request: {error.code}; see journal") from None
                     if retry + 1 < config.attempts:
                         sleep(min(2 ** retry, 30))
                     continue
+                except BaseException:
+                    stopped.set()
+                    raise
                 choice = parse_verdict(response["text"])
                 record.update(response)
                 record.update(status="ok" if choice else "invalid", choice=choice,
                               winner=original_winner(choice, trial.order) if choice else None)
                 record["elapsed_seconds"] = time.monotonic() - start
-                append_record(directory / "judgments.jsonl", record)
-                terminal.add(trial.trial_id)
-                print(f"{calls}: {trial.trial_id} {record['status']}", flush=True)
+                with lock:
+                    # Serialize append+fsync: concurrent responses must not interleave JSONL bytes.
+                    append_record(directory / "judgments.jsonl", record)
+                    terminal.add(trial.trial_id)
+                print(f"{call_number}: {trial.trial_id} {record['status']}", flush=True)
                 # Invalid outputs are observations, never regenerated until they look valid.
                 break
+
+        def execute_safely(trial):
+            try:
+                execute(trial)
+            except BaseException:
+                stopped.set()
+                raise
+
+        if workers == 1:
+            for trial in pending:
+                execute_safely(trial)
+        else:
+            with ThreadPoolExecutor(max_workers=workers) as executor:
+                for _ in executor.map(execute_safely, pending):
+                    pass
         return {"planned": len(plan), "terminal": len(terminal), "calls": calls}

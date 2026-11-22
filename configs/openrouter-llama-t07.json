@@ -1,0 +1,14 @@
+{
+  "name": "llama-3.1-8b-instruct-deepinfra-fp8",
+  "model": "meta-llama/llama-3.1-8b-instruct",
+  "base_url": "https://openrouter.ai/api/v1",
+  "api_key_env": "OPENROUTER_API_KEY",
+  "provider_only": [
+    "deepinfra/fp8"
+  ],
+  "temperature": 0.7,
+  "max_tokens": 128,
+  "timeout": 120,
+  "attempts": 3,
+  "json_mode": true
+}
