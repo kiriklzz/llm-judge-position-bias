@@ -1,0 +1,7 @@
+{
+  "scheduling": "Six-call pilot, then sequential per model; resumed with bounded thread pools. Final limits: Gemini 3, Llama 3; completed Qwen/DeepSeek used at most 6.",
+  "restarts": "Existing terminal observations were preserved and skipped. Some interrupted in-flight requests may have been billed without a saved response.",
+  "payment_errors": "Gemini returned HTTP 402 under parallel load. Account balance was checked; a sequential probe succeeded and remaining requests resumed with lower concurrency.",
+  "terminal_policy": "No invalid verdict was regenerated; transport errors may be retried.",
+  "spending_policy": "$1.80 planned local guard; Gemini final recovery additionally capped at $0.35, within the overall authorized $2."
+}

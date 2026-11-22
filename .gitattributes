@@ -13,3 +13,6 @@ results/extension-200/**/*.csv whitespace=cr-at-eol
 report/template_settings/**/*.tex whitespace=-blank-at-eol
 report/template_settings/common/myindex.ist whitespace=-blank-at-eol
 report/template_settings/LICENSE-BCI.txt whitespace=-blank-at-eol
+
+results/t1-control/**/*.svg -diff
+results/t1-control/**/*.csv whitespace=cr-at-eol

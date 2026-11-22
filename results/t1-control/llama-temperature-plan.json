@@ -1,0 +1,44 @@
+{
+  "created_at": "2026-11-22T13:06:14.060923+00:00",
+  "dataset_sha256": "741d1acbdcd5e7eee822080c57e43e71aed3809107e08b29c951bacc781ce5ab",
+  "configs": {
+    "t0": {
+      "name": "llama-3.1-8b-instruct-deepinfra-fp8",
+      "model": "meta-llama/llama-3.1-8b-instruct",
+      "base_url": "https://openrouter.ai/api/v1",
+      "api_key_env": "OPENROUTER_API_KEY",
+      "provider_only": [
+        "deepinfra/fp8"
+      ],
+      "temperature": 0,
+      "max_tokens": 128,
+      "timeout": 120,
+      "attempts": 3,
+      "json_mode": true
+    },
+    "t07": {
+      "name": "llama-3.1-8b-instruct-deepinfra-fp8",
+      "model": "meta-llama/llama-3.1-8b-instruct",
+      "base_url": "https://openrouter.ai/api/v1",
+      "api_key_env": "OPENROUTER_API_KEY",
+      "provider_only": [
+        "deepinfra/fp8"
+      ],
+      "temperature": 0.7,
+      "max_tokens": 128,
+      "timeout": 120,
+      "attempts": 3,
+      "json_mode": true
+    }
+  },
+  "repeats": 3,
+  "plan_seed": 42,
+  "new_calls": 2400,
+  "combined_spending_guard_usd": 1.8,
+  "reason": "User requested Llama at T=0 and T=0.7 after T=1 acquisition. Follow-up is exploratory.",
+  "families": {
+    "llama_temperature_12": "All three temperature pairs, four metrics; Holm 12.",
+    "llama_historical_models_24": "Llama versus each original judge at T=0 and T=0.7, four metrics; Holm 24."
+  },
+  "original_families": "Keep the previously frozen 24 original-model temperature tests and 12 T=1 Llama/model tests unchanged."
+}

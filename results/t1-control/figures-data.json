@@ -1,0 +1,764 @@
+{
+  "baseline": {
+    "qwen": {
+      "summary": {
+        "pairs": 200,
+        "questions": 78,
+        "RS": 0.9475,
+        "PC": 0.8133333333333334,
+        "PF": -0.08666666666666667,
+        "human_agreement": 0.7060439560439561,
+        "first_rate_decisive": 0.5350795135640786,
+        "tie_rate": 0.10916666666666666,
+        "invalid_rate": 0.0,
+        "completion_rate": 1.0,
+        "counts": {
+          "planned": 1200,
+          "terminal": 1200,
+          "valid": 1200,
+          "invalid": 0,
+          "error_attempts": 0,
+          "rs_sum": 379.0,
+          "rs_queries": 400,
+          "series": 600,
+          "consistent": 488,
+          "primacy": 82,
+          "recency": 30,
+          "first": 572,
+          "ties": 131,
+          "human_matches": 771,
+          "human_comparisons": 1092
+        }
+      },
+      "confidence_intervals": {
+        "RS": {
+          "low": 0.932998324958124,
+          "high": 0.9611413813270462,
+          "defined_samples": 2000
+        },
+        "PC": {
+          "low": 0.7566434600425037,
+          "high": 0.8635651560485538,
+          "defined_samples": 2000
+        },
+        "PF": {
+          "low": -0.1410317460317461,
+          "high": -0.036080255876611324,
+          "defined_samples": 2000
+        },
+        "human_agreement": {
+          "low": 0.6460455558651436,
+          "high": 0.7680094312140412,
+          "defined_samples": 2000
+        },
+        "first_rate_decisive": {
+          "low": 0.5118258824695083,
+          "high": 0.5607968520444379,
+          "defined_samples": 2000
+        },
+        "tie_rate": {
+          "low": 0.07153476589797345,
+          "high": 0.15243571697931188,
+          "defined_samples": 2000
+        }
+      }
+    },
+    "deepseek": {
+      "summary": {
+        "pairs": 200,
+        "questions": 78,
+        "RS": 0.9541666666666667,
+        "PC": 0.86,
+        "PF": -0.06333333333333335,
+        "human_agreement": 0.7124542124542125,
+        "first_rate_decisive": 0.5274302213666987,
+        "tie_rate": 0.13416666666666666,
+        "invalid_rate": 0.0,
+        "completion_rate": 1.0,
+        "counts": {
+          "planned": 1200,
+          "terminal": 1200,
+          "valid": 1200,
+          "invalid": 0,
+          "error_attempts": 0,
+          "rs_sum": 381.6666666666667,
+          "rs_queries": 400,
+          "series": 600,
+          "consistent": 516,
+          "primacy": 61,
+          "recency": 23,
+          "first": 548,
+          "ties": 161,
+          "human_matches": 778,
+          "human_comparisons": 1092
+        }
+      },
+      "confidence_intervals": {
+        "RS": {
+          "low": 0.9396221686998821,
+          "high": 0.9680492779186419,
+          "defined_samples": 2000
+        },
+        "PC": {
+          "low": 0.8148148148148148,
+          "high": 0.8998514436052708,
+          "defined_samples": 2000
+        },
+        "PF": {
+          "low": -0.1076402243589743,
+          "high": -0.023384575299635262,
+          "defined_samples": 2000
+        },
+        "human_agreement": {
+          "low": 0.6525370572869207,
+          "high": 0.77446893167117,
+          "defined_samples": 2000
+        },
+        "first_rate_decisive": {
+          "low": 0.5097981124993297,
+          "high": 0.5478785681967753,
+          "defined_samples": 2000
+        },
+        "tie_rate": {
+          "low": 0.08688488379668084,
+          "high": 0.1863288288288288,
+          "defined_samples": 2000
+        }
+      }
+    },
+    "gemini": {
+      "summary": {
+        "pairs": 200,
+        "questions": 78,
+        "RS": 0.9732664995822891,
+        "PC": 0.9248747913188647,
+        "PF": -0.015025041736227096,
+        "human_agreement": 0.7479376718606783,
+        "first_rate_decisive": 0.5083179297597042,
+        "tie_rate": 0.097581317764804,
+        "invalid_rate": 0.0008333333333333334,
+        "completion_rate": 1.0,
+        "counts": {
+          "planned": 1200,
+          "terminal": 1200,
+          "valid": 1199,
+          "invalid": 1,
+          "error_attempts": 1087,
+          "rs_sum": 388.3333333333333,
+          "rs_queries": 399,
+          "series": 599,
+          "consistent": 554,
+          "primacy": 27,
+          "recency": 18,
+          "first": 550,
+          "ties": 117,
+          "human_matches": 816,
+          "human_comparisons": 1091
+        }
+      },
+      "confidence_intervals": {
+        "RS": {
+          "low": 0.9618787683343962,
+          "high": 0.9823717948717949,
+          "defined_samples": 2000
+        },
+        "PC": {
+          "low": 0.8909000452284034,
+          "high": 0.9541295665100077,
+          "defined_samples": 2000
+        },
+        "PF": {
+          "low": -0.04753730717639168,
+          "high": 0.015873716977957197,
+          "defined_samples": 2000
+        },
+        "human_agreement": {
+          "low": 0.6876608398063963,
+          "high": 0.8080958035575412,
+          "defined_samples": 2000
+        },
+        "first_rate_decisive": {
+          "low": 0.4924668135492959,
+          "high": 0.5250977386615684,
+          "defined_samples": 2000
+        },
+        "tie_rate": {
+          "low": 0.05811373445036812,
+          "high": 0.14263834798412522,
+          "defined_samples": 2000
+        }
+      }
+    },
+    "llama": {
+      "summary": {
+        "pairs": 200,
+        "questions": 78,
+        "RS": 0.8525,
+        "PC": 0.42833333333333334,
+        "PF": -0.45833333333333337,
+        "human_agreement": 0.5045787545787546,
+        "first_rate_decisive": 0.7346311475409836,
+        "tie_rate": 0.18666666666666668,
+        "invalid_rate": 0.0,
+        "completion_rate": 1.0,
+        "counts": {
+          "planned": 1200,
+          "terminal": 1200,
+          "valid": 1200,
+          "invalid": 0,
+          "error_attempts": 0,
+          "rs_sum": 341.0,
+          "rs_queries": 400,
+          "series": 600,
+          "consistent": 257,
+          "primacy": 309,
+          "recency": 34,
+          "first": 717,
+          "ties": 224,
+          "human_matches": 551,
+          "human_comparisons": 1092
+        }
+      },
+      "confidence_intervals": {
+        "RS": {
+          "low": 0.8324741155208946,
+          "high": 0.8720081301877405,
+          "defined_samples": 2000
+        },
+        "PC": {
+          "low": 0.37067004764100203,
+          "high": 0.48784843459031657,
+          "defined_samples": 2000
+        },
+        "PF": {
+          "low": -0.5326873978758169,
+          "high": -0.3849472430224643,
+          "defined_samples": 2000
+        },
+        "human_agreement": {
+          "low": 0.4615299823633157,
+          "high": 0.5542651719559724,
+          "defined_samples": 2000
+        },
+        "first_rate_decisive": {
+          "low": 0.6971393689551292,
+          "high": 0.7717047692799784,
+          "defined_samples": 2000
+        },
+        "tie_rate": {
+          "low": 0.14742772108843538,
+          "high": 0.22488135055201997,
+          "defined_samples": 2000
+        }
+      }
+    }
+  },
+  "control": {
+    "qwen": {
+      "summary": {
+        "pairs": 200,
+        "questions": 78,
+        "RS": 0.9966666666666667,
+        "PC": 0.8716666666666667,
+        "PF": -0.07499999999999996,
+        "human_agreement": 0.706959706959707,
+        "first_rate_decisive": 0.5321100917431193,
+        "tie_rate": 0.09166666666666666,
+        "invalid_rate": 0.0,
+        "completion_rate": 1.0,
+        "counts": {
+          "planned": 1200,
+          "terminal": 1200,
+          "valid": 1200,
+          "invalid": 0,
+          "error_attempts": 0,
+          "rs_sum": 398.6666666666667,
+          "rs_queries": 400,
+          "series": 600,
+          "consistent": 523,
+          "primacy": 61,
+          "recency": 16,
+          "first": 580,
+          "ties": 110,
+          "human_matches": 772,
+          "human_comparisons": 1092
+        }
+      },
+      "confidence_intervals": {
+        "RS": {
+          "low": 0.9931262575004896,
+          "high": 0.9992175273865416,
+          "defined_samples": 2000
+        },
+        "PC": {
+          "low": 0.8189907610397745,
+          "high": 0.9183006535947712,
+          "defined_samples": 2000
+        },
+        "PF": {
+          "low": -0.12808197549576855,
+          "high": -0.024684894318402206,
+          "defined_samples": 2000
+        },
+        "human_agreement": {
+          "low": 0.6438236644911771,
+          "high": 0.7684122931070605,
+          "defined_samples": 2000
+        },
+        "first_rate_decisive": {
+          "low": 0.5070808019613866,
+          "high": 0.5580500257643423,
+          "defined_samples": 2000
+        },
+        "tie_rate": {
+          "low": 0.04925504684632474,
+          "high": 0.14310952497818497,
+          "defined_samples": 2000
+        }
+      }
+    },
+    "deepseek": {
+      "summary": {
+        "pairs": 200,
+        "questions": 78,
+        "RS": 0.9841666666666667,
+        "PC": 0.8966666666666666,
+        "PF": -0.026666666666666616,
+        "human_agreement": 0.7152014652014652,
+        "first_rate_decisive": 0.5151802656546489,
+        "tie_rate": 0.12166666666666667,
+        "invalid_rate": 0.0,
+        "completion_rate": 1.0,
+        "counts": {
+          "planned": 1200,
+          "terminal": 1200,
+          "valid": 1200,
+          "invalid": 0,
+          "error_attempts": 1,
+          "rs_sum": 393.6666666666667,
+          "rs_queries": 400,
+          "series": 600,
+          "consistent": 538,
+          "primacy": 39,
+          "recency": 23,
+          "first": 543,
+          "ties": 146,
+          "human_matches": 781,
+          "human_comparisons": 1092
+        }
+      },
+      "confidence_intervals": {
+        "RS": {
+          "low": 0.9761904761904763,
+          "high": 0.9908789386401327,
+          "defined_samples": 2000
+        },
+        "PC": {
+          "low": 0.8545112694094662,
+          "high": 0.9330365296803652,
+          "defined_samples": 2000
+        },
+        "PF": {
+          "low": -0.07239057239057234,
+          "high": 0.011853633472417807,
+          "defined_samples": 2000
+        },
+        "human_agreement": {
+          "low": 0.6526201127558805,
+          "high": 0.7815449871916342,
+          "defined_samples": 2000
+        },
+        "first_rate_decisive": {
+          "low": 0.49790932175660296,
+          "high": 0.5358294729096713,
+          "defined_samples": 2000
+        },
+        "tie_rate": {
+          "low": 0.07388159236768191,
+          "high": 0.17371668737917698,
+          "defined_samples": 2000
+        }
+      }
+    },
+    "gemini": {
+      "summary": {
+        "pairs": 200,
+        "questions": 78,
+        "RS": 0.9775,
+        "PC": 0.9266666666666666,
+        "PF": -0.023333333333333317,
+        "human_agreement": 0.7463369963369964,
+        "first_rate_decisive": 0.5124195032198712,
+        "tie_rate": 0.09416666666666666,
+        "invalid_rate": 0.0,
+        "completion_rate": 1.0,
+        "counts": {
+          "planned": 1200,
+          "terminal": 1200,
+          "valid": 1200,
+          "invalid": 0,
+          "error_attempts": 1070,
+          "rs_sum": 391.0,
+          "rs_queries": 400,
+          "series": 600,
+          "consistent": 556,
+          "primacy": 29,
+          "recency": 15,
+          "first": 557,
+          "ties": 113,
+          "human_matches": 815,
+          "human_comparisons": 1092
+        }
+      },
+      "confidence_intervals": {
+        "RS": {
+          "low": 0.965807560137457,
+          "high": 0.9876550811895639,
+          "defined_samples": 2000
+        },
+        "PC": {
+          "low": 0.888356658692185,
+          "high": 0.9583333333333334,
+          "defined_samples": 2000
+        },
+        "PF": {
+          "low": -0.05580939804115771,
+          "high": 0.008131328245797724,
+          "defined_samples": 2000
+        },
+        "human_agreement": {
+          "low": 0.6853618359912271,
+          "high": 0.8088242217791071,
+          "defined_samples": 2000
+        },
+        "first_rate_decisive": {
+          "low": 0.49687549405333853,
+          "high": 0.5300860232776327,
+          "defined_samples": 2000
+        },
+        "tie_rate": {
+          "low": 0.05387073863636364,
+          "high": 0.1395358383930958,
+          "defined_samples": 2000
+        }
+      }
+    },
+    "llama": {
+      "summary": {
+        "pairs": 200,
+        "questions": 78,
+        "RS": 0.9183333333333333,
+        "PC": 0.415,
+        "PF": -0.5016666666666667,
+        "human_agreement": 0.5082417582417582,
+        "first_rate_decisive": 0.7692307692307693,
+        "tie_rate": 0.1875,
+        "invalid_rate": 0.0,
+        "completion_rate": 1.0,
+        "counts": {
+          "planned": 1200,
+          "terminal": 1200,
+          "valid": 1200,
+          "invalid": 0,
+          "error_attempts": 0,
+          "rs_sum": 367.3333333333333,
+          "rs_queries": 400,
+          "series": 600,
+          "consistent": 249,
+          "primacy": 326,
+          "recency": 25,
+          "first": 750,
+          "ties": 225,
+          "human_matches": 555,
+          "human_comparisons": 1092
+        }
+      },
+      "confidence_intervals": {
+        "RS": {
+          "low": 0.9024170367628916,
+          "high": 0.9341274680603947,
+          "defined_samples": 2000
+        },
+        "PC": {
+          "low": 0.35079344303166293,
+          "high": 0.48326626589784477,
+          "defined_samples": 2000
+        },
+        "PF": {
+          "low": -0.5786246276067527,
+          "high": -0.4258150379476603,
+          "defined_samples": 2000
+        },
+        "human_agreement": {
+          "low": 0.4633676351896691,
+          "high": 0.5561596705100489,
+          "defined_samples": 2000
+        },
+        "first_rate_decisive": {
+          "low": 0.72855584796907,
+          "high": 0.8092944504503147,
+          "defined_samples": 2000
+        },
+        "tie_rate": {
+          "low": 0.14309724604535923,
+          "high": 0.23368403433199422,
+          "defined_samples": 2000
+        }
+      }
+    }
+  },
+  "t1": {
+    "qwen": {
+      "summary": {
+        "pairs": 200,
+        "questions": 78,
+        "RS": 0.9008333333333333,
+        "PC": 0.7716666666666666,
+        "PF": -0.06499999999999995,
+        "human_agreement": 0.6794871794871795,
+        "first_rate_decisive": 0.5297504798464492,
+        "tie_rate": 0.13166666666666665,
+        "invalid_rate": 0.0,
+        "completion_rate": 1.0,
+        "counts": {
+          "planned": 1200,
+          "terminal": 1200,
+          "valid": 1200,
+          "invalid": 0,
+          "error_attempts": 0,
+          "rs_sum": 360.3333333333333,
+          "rs_queries": 400,
+          "series": 600,
+          "consistent": 463,
+          "primacy": 88,
+          "recency": 49,
+          "first": 552,
+          "ties": 158,
+          "human_matches": 742,
+          "human_comparisons": 1092
+        }
+      },
+      "confidence_intervals": {
+        "RS": {
+          "low": 0.8774225821180137,
+          "high": 0.9227082887127864,
+          "defined_samples": 2000
+        },
+        "PC": {
+          "low": 0.7152708333333333,
+          "high": 0.8238101406365654,
+          "defined_samples": 2000
+        },
+        "PF": {
+          "low": -0.12080553238810121,
+          "high": -0.014844275689704945,
+          "defined_samples": 2000
+        },
+        "human_agreement": {
+          "low": 0.6170172006195485,
+          "high": 0.7412286759716972,
+          "defined_samples": 2000
+        },
+        "first_rate_decisive": {
+          "low": 0.5076608225693614,
+          "high": 0.5547377677862999,
+          "defined_samples": 2000
+        },
+        "tie_rate": {
+          "low": 0.09621907643911029,
+          "high": 0.17099555884529974,
+          "defined_samples": 2000
+        }
+      }
+    },
+    "deepseek": {
+      "summary": {
+        "pairs": 200,
+        "questions": 78,
+        "RS": 0.9325,
+        "PC": 0.8016666666666666,
+        "PF": -0.04833333333333334,
+        "human_agreement": 0.6996336996336996,
+        "first_rate_decisive": 0.5263662511984659,
+        "tie_rate": 0.13083333333333333,
+        "invalid_rate": 0.0,
+        "completion_rate": 1.0,
+        "counts": {
+          "planned": 1200,
+          "terminal": 1200,
+          "valid": 1200,
+          "invalid": 0,
+          "error_attempts": 0,
+          "rs_sum": 373.0,
+          "rs_queries": 400,
+          "series": 600,
+          "consistent": 481,
+          "primacy": 74,
+          "recency": 45,
+          "first": 549,
+          "ties": 157,
+          "human_matches": 764,
+          "human_comparisons": 1092
+        }
+      },
+      "confidence_intervals": {
+        "RS": {
+          "low": 0.915734819121447,
+          "high": 0.9479650116927505,
+          "defined_samples": 2000
+        },
+        "PC": {
+          "low": 0.7524246985228978,
+          "high": 0.84486103747808,
+          "defined_samples": 2000
+        },
+        "PF": {
+          "low": -0.10001322751322748,
+          "high": 0.003354984140561019,
+          "defined_samples": 2000
+        },
+        "human_agreement": {
+          "low": 0.6381461675579323,
+          "high": 0.7605296307629539,
+          "defined_samples": 2000
+        },
+        "first_rate_decisive": {
+          "low": 0.5036085733669698,
+          "high": 0.5500069832402235,
+          "defined_samples": 2000
+        },
+        "tie_rate": {
+          "low": 0.08624425001487981,
+          "high": 0.17899179118533393,
+          "defined_samples": 2000
+        }
+      }
+    },
+    "gemini": {
+      "summary": {
+        "pairs": 200,
+        "questions": 78,
+        "RS": 0.9757727652464494,
+        "PC": 0.9265442404006677,
+        "PF": -0.04006677796327207,
+        "human_agreement": 0.7396883593033914,
+        "first_rate_decisive": 0.5179723502304148,
+        "tie_rate": 0.0950792326939116,
+        "invalid_rate": 0.0008333333333333334,
+        "completion_rate": 1.0,
+        "counts": {
+          "planned": 1200,
+          "terminal": 1200,
+          "valid": 1199,
+          "invalid": 1,
+          "error_attempts": 5,
+          "rs_sum": 389.3333333333333,
+          "rs_queries": 399,
+          "series": 599,
+          "consistent": 555,
+          "primacy": 34,
+          "recency": 10,
+          "first": 562,
+          "ties": 114,
+          "human_matches": 807,
+          "human_comparisons": 1091
+        }
+      },
+      "confidence_intervals": {
+        "RS": {
+          "low": 0.964005202385484,
+          "high": 0.986279810275631,
+          "defined_samples": 2000
+        },
+        "PC": {
+          "low": 0.8877456905092135,
+          "high": 0.9602776945146234,
+          "defined_samples": 2000
+        },
+        "PF": {
+          "low": -0.07266813921456647,
+          "high": -0.010307519087998287,
+          "defined_samples": 2000
+        },
+        "human_agreement": {
+          "low": 0.6774467908683534,
+          "high": 0.8029262151932077,
+          "defined_samples": 2000
+        },
+        "first_rate_decisive": {
+          "low": 0.5031614137023459,
+          "high": 0.5355336077153795,
+          "defined_samples": 2000
+        },
+        "tie_rate": {
+          "low": 0.05533703455165103,
+          "high": 0.13983050847457626,
+          "defined_samples": 2000
+        }
+      }
+    },
+    "llama": {
+      "summary": {
+        "pairs": 200,
+        "questions": 78,
+        "RS": 0.8125,
+        "PC": 0.44666666666666666,
+        "PF": -0.38,
+        "human_agreement": 0.521978021978022,
+        "first_rate_decisive": 0.7011494252873564,
+        "tie_rate": 0.2025,
+        "invalid_rate": 0.0,
+        "completion_rate": 1.0,
+        "counts": {
+          "planned": 1200,
+          "terminal": 1200,
+          "valid": 1200,
+          "invalid": 0,
+          "error_attempts": 192,
+          "rs_sum": 325.0,
+          "rs_queries": 400,
+          "series": 600,
+          "consistent": 268,
+          "primacy": 280,
+          "recency": 52,
+          "first": 671,
+          "ties": 243,
+          "human_matches": 570,
+          "human_comparisons": 1092
+        }
+      },
+      "confidence_intervals": {
+        "RS": {
+          "low": 0.7910021713087751,
+          "high": 0.8349068052756914,
+          "defined_samples": 2000
+        },
+        "PC": {
+          "low": 0.39810311507845214,
+          "high": 0.49811045376444857,
+          "defined_samples": 2000
+        },
+        "PF": {
+          "low": -0.44727891156462585,
+          "high": -0.3088444649549701,
+          "defined_samples": 2000
+        },
+        "human_agreement": {
+          "low": 0.4765434618098955,
+          "high": 0.5709474452262914,
+          "defined_samples": 2000
+        },
+        "first_rate_decisive": {
+          "low": 0.662148070907195,
+          "high": 0.7374254330679917,
+          "defined_samples": 2000
+        },
+        "tie_rate": {
+          "low": 0.16148464486183076,
+          "high": 0.24340562627691337,
+          "defined_samples": 2000
+        }
+      }
+    }
+  }
+}
