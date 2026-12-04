@@ -17,6 +17,7 @@ from .storage import atomic_json, fingerprint, read_json, read_journal
 def inspect_run(directory):
     directory = Path(directory)
     manifest = read_json(directory / "manifest.json")
+    # До подсчёта метрик проверяем, что манифест и входной снимок не изменены.
     expected_id = fingerprint({key: value for key, value in manifest.items() if key != "run_id"})
     if manifest["run_id"] != expected_id:
         raise ValueError("Manifest fingerprint mismatch")
@@ -33,6 +34,7 @@ def inspect_run(directory):
     for record in records:
         if record["run_id"] != manifest["run_id"]:
             raise ValueError("Journal contains an unrelated run")
+        # Восстанавливаем запрос и сверяем с журналом: сравниваться должен тот же протокол.
         if record["messages"] != messages(by_id[record["pair_id"]], record["order"]):
             raise ValueError("Stored prompt differs from declared protocol")
     return manifest, pairs, records
@@ -50,6 +52,7 @@ def analyze(directory, output, samples=2000, seed=42):
     result["repeats"] = manifest["repeats"]
     result["inference"] = {"unit": "question cluster", "samples": samples, "seed": seed,
                            "interval": "95% percentile bootstrap"}
+    # Интервалы и тест учитывают группировку по вопросам, а не независимость вызовов API.
     result["confidence_intervals"] = cluster_bootstrap(result["pairs"], samples, seed)
     result["position_test"] = position_randomization(result["pairs"], samples, seed)
     result["provisional"] = result["summary"]["completion_rate"] != 1

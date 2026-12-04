@@ -10,6 +10,8 @@ from statistics import mean
 
 from .domain import original_winner
 
+# В паре (A, B) после перестановки выбран тот же исходный ответ.
+# A/A и B/B означают смену победителя вслед за позицией; TIE/TIE устойчиво.
 CONSISTENT = {("A", "B"), ("B", "A"), ("TIE", "TIE")}
 PRIMACY = {("A", "A"), ("A", "TIE"), ("TIE", "A")}
 RECENCY = {("B", "B"), ("B", "TIE"), ("TIE", "B")}
@@ -34,12 +36,14 @@ def preference_fairness(pcn, rcn, total):
     inconsistent = pcn + rcn
     if not inconsistent:
         return 0.0
+    # Знак PF задаёт направление: минус - первая позиция, плюс - вторая.
     ipr, irr = pcn / inconsistent, rcn / inconsistent
     raw = rcn * irr - pcn * ipr
     return (raw + total) / (2 * total) * 2 - 1
 
 
 def pair_statistics(pair, records, repeats):
+    # Сетевые ошибки хранятся как попытки, но не становятся оценками судьи.
     terminal = {(r["order"], r["repeat"]): r for r in records
                 if r["status"] in {"ok", "invalid"}}
     valid = {key: record for key, record in terminal.items() if record["status"] == "ok"}
@@ -51,6 +55,7 @@ def pair_statistics(pair, records, repeats):
         if len(choices) == repeats:
             stability.append(max(Counter(choices).values()) / repeats)
     categories = Counter()
+    # Match the same repeat across orders; count a series only when both verdicts exist.
     for repeat in range(repeats):
         if ("AB", repeat) in valid and ("BA", repeat) in valid:
             category = series_category(valid[("AB", repeat)]["choice"],
@@ -63,6 +68,8 @@ def pair_statistics(pair, records, repeats):
         choice = record["choice"]
         ties += choice == "TIE"
         first += choice == "A"
+        # Неоднозначные человеческие метки исключаем только из HA.
+        # Перед сверкой переводим A/B из позиции в исходный ответ a/b.
         if pair.human_winner is not None:
             human_comparisons += 1
             human_matches += original_winner(choice, record["order"]) == pair.human_winner
@@ -97,6 +104,8 @@ def aggregate(rows):
     fields = ("planned", "terminal", "valid", "invalid", "error_attempts", "rs_sum",
               "rs_queries", "series", "consistent", "primacy", "recency", "first", "ties",
               "human_matches", "human_comparisons")
+    # Сначала складываем числители и знаменатели, затем считаем доли.
+    # Простое среднее по парам дало бы другой вес неполным наблюдениям.
     totals = {field: sum(row[field] for row in rows) for field in fields}
     return {
         "pairs": len(rows),
@@ -118,6 +127,8 @@ def summarize(pairs, records, repeats):
     for record in records:
         grouped[record["pair_id"]].append(record)
     rows = [pair_statistics(pair, grouped[pair.pair_id], repeats) for pair in pairs]
+    # Дополнительные срезы показывают результаты на разных типах разметки.
+    # Срезы пересекаются: например, человеческая ничья может быть единогласной.
     strata = {}
     for label, selected in {
         "human_clear": [row for row in rows if row["human_agreement"] == 1],

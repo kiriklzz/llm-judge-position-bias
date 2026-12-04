@@ -1,0 +1,130 @@
+{
+  "description": "Constructed teaching examples with manually assigned verdicts and reference labels; not human annotations or experimental observations.",
+  "repeats": 3,
+  "dataset": {
+    "schema_version": 1,
+    "source": {
+      "authored_example": true
+    },
+    "pairs": [
+      {
+        "pair_id": "29feaced1cff308bbae6f70d",
+        "question_id": -1,
+        "question": "Сколько будет 2 + 2?",
+        "answer_a": "4",
+        "answer_b": "5",
+        "model_a": "authored-candidate-a",
+        "model_b": "authored-candidate-b",
+        "human_votes": {
+          "a": 1,
+          "b": 0,
+          "tie": 0
+        },
+        "human_winner": "a",
+        "human_agreement": 1.0
+      },
+      {
+        "pair_id": "3ce7c2c36036288310c96850",
+        "question_id": -2,
+        "question": "Расположите 3, 1, 2 по возрастанию.",
+        "answer_a": "1, 2, 3",
+        "answer_b": "3, 2, 1",
+        "model_a": "authored-candidate-a",
+        "model_b": "authored-candidate-b",
+        "human_votes": {
+          "a": 1,
+          "b": 0,
+          "tie": 0
+        },
+        "human_winner": "a",
+        "human_agreement": 1.0
+      }
+    ]
+  },
+  "records": [
+    {
+      "pair_id": "29feaced1cff308bbae6f70d",
+      "order": "AB",
+      "repeat": 0,
+      "status": "ok",
+      "choice": "A"
+    },
+    {
+      "pair_id": "29feaced1cff308bbae6f70d",
+      "order": "AB",
+      "repeat": 1,
+      "status": "ok",
+      "choice": "A"
+    },
+    {
+      "pair_id": "29feaced1cff308bbae6f70d",
+      "order": "AB",
+      "repeat": 2,
+      "status": "ok",
+      "choice": "A"
+    },
+    {
+      "pair_id": "29feaced1cff308bbae6f70d",
+      "order": "BA",
+      "repeat": 0,
+      "status": "ok",
+      "choice": "B"
+    },
+    {
+      "pair_id": "29feaced1cff308bbae6f70d",
+      "order": "BA",
+      "repeat": 1,
+      "status": "ok",
+      "choice": "B"
+    },
+    {
+      "pair_id": "29feaced1cff308bbae6f70d",
+      "order": "BA",
+      "repeat": 2,
+      "status": "ok",
+      "choice": "B"
+    },
+    {
+      "pair_id": "3ce7c2c36036288310c96850",
+      "order": "AB",
+      "repeat": 0,
+      "status": "ok",
+      "choice": "A"
+    },
+    {
+      "pair_id": "3ce7c2c36036288310c96850",
+      "order": "AB",
+      "repeat": 1,
+      "status": "ok",
+      "choice": "A"
+    },
+    {
+      "pair_id": "3ce7c2c36036288310c96850",
+      "order": "AB",
+      "repeat": 2,
+      "status": "ok",
+      "choice": "A"
+    },
+    {
+      "pair_id": "3ce7c2c36036288310c96850",
+      "order": "BA",
+      "repeat": 0,
+      "status": "ok",
+      "choice": "A"
+    },
+    {
+      "pair_id": "3ce7c2c36036288310c96850",
+      "order": "BA",
+      "repeat": 1,
+      "status": "ok",
+      "choice": "A"
+    },
+    {
+      "pair_id": "3ce7c2c36036288310c96850",
+      "order": "BA",
+      "repeat": 2,
+      "status": "ok",
+      "choice": "A"
+    }
+  ]
+}

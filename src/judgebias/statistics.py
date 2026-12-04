@@ -37,6 +37,8 @@ def cluster_bootstrap(rows, samples=2000, seed=42):
         return {metric: {"low": None, "high": None, "defined_samples": 0}
                 for metric in METRICS}
     rng = random.Random(seed)
+    # Несколько пар могут относиться к одному вопросу и зависеть друг от друга.
+    # Поэтому пересэмплируем вопросы целиком, со всеми относящимися к ним парами.
     for _ in range(samples):
         selected = rng.choices(questions, k=len(questions))
         sample = [row for question in selected for row in groups[question]]
@@ -86,6 +88,7 @@ def paired_comparison(left, right, metric="PC", samples=2000, seed=42):
     positive_integer(samples, "comparison samples")
     left_map = {row["pair_id"]: row for row in left}
     right_map = {row["pair_id"]: row for row in right}
+    # Сравнение парное: берём ответы на те же пары данных в обеих сериях.
     common = sorted(left_map.keys() & right_map.keys())
     differences = defaultdict(list)
     for pair_id in common:
@@ -98,6 +101,7 @@ def paired_comparison(left, right, metric="PC", samples=2000, seed=42):
         a_value, b_value = aggregate([a])[metric], aggregate([b])[metric]
         if a_value is not None and b_value is not None:
             differences[a["question_id"]].append(a_value - b_value)
+    # Каждый вопрос получает один вес независимо от числа его пар.
     effects = [mean(values) for _, values in sorted(differences.items())]
     result = {"metric": metric, "direction": "left-minus-right",
               "estimand": "equal-weight mean of question-level mean pair differences",
@@ -118,12 +122,15 @@ def paired_comparison(left, right, metric="PC", samples=2000, seed=42):
 
 def holm_adjust(p_values):
     """Holm correction for a declared family; undefined tests stay undefined."""
+    # Холм корректирует p-value только внутри переданного семейства проверок.
+    # Запоминаем индексы, чтобы вернуть значения в исходном порядке тестов.
     ordered = sorted((p, index) for index, p in enumerate(p_values) if p is not None)
     adjusted = [None] * len(p_values)
     previous = 0
     for rank, (p_value, index) in enumerate(ordered):
         if not 0 <= p_value <= 1:
             raise ValueError("p-value outside [0,1]")
+        # Скорректированные значения не должны убывать по мере роста исходных p-value.
         previous = max(previous, min(1, (len(ordered) - rank) * p_value))
         adjusted[index] = previous
     return adjusted

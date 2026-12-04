@@ -16,9 +16,11 @@ is better, choose TIE. Return only JSON: {"winner":"A"}, {"winner":"B"}, or
 def messages(pair, order):
     if order not in {"AB", "BA"}:
         raise ValueError("Unknown answer order")
+    # Меняем местами только ответы: вопрос и инструкция остаются прежними.
     first, second = (pair.answer_a, pair.answer_b) if order == "AB" else (
         pair.answer_b, pair.answer_a
     )
+    # Имена моделей и человеческие предпочтения не входят в запрос судье.
     content = json.dumps({"question": pair.question, "answer_A": first, "answer_B": second},
                          ensure_ascii=False)
     return [{"role": "system", "content": SYSTEM}, {"role": "user", "content": content}]
@@ -31,6 +33,7 @@ def parse_verdict(text):
         verdict = json.loads(text)
     except json.JSONDecodeError:
         return None
+    # Принимаем только заявленный формат; не угадываем вердикт из свободного текста.
     if not isinstance(verdict, dict) or set(verdict) != {"winner"}:
         return None
     choice = verdict["winner"]
@@ -41,5 +44,7 @@ def trial_plan(pairs, repeats, seed):
     positive_integer(repeats, "repeats")
     trials = [Trial(pair.pair_id, order, repeat)
               for pair in pairs for repeat in range(repeats) for order in ("AB", "BA")]
+    # Все пары получают оба порядка и одинаковое число повторов.
+    # Перемешивание не даёт одному порядку всегда выполняться раньше другого.
     random.Random(seed).shuffle(trials)
     return trials

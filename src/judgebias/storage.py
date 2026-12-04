@@ -8,6 +8,7 @@ from pathlib import Path
 
 
 def canonical(value):
+    # Одинаковые данные дают одинаковый JSON независимо от порядка ключей.
     return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
 
 
@@ -32,6 +33,7 @@ def atomic_json(path, value):
         stream.write("\n")
         stream.flush()
         os.fsync(stream.fileno())
+    # Подменяем целевой файл после полной записи: читатель не увидит половину JSON.
     temporary.replace(path)
 
 
@@ -48,6 +50,7 @@ def read_journal(path):
         for number, line in enumerate(stream, 1):
             try:
                 record = json.loads(line)
+            # Повреждённую строку не пропускаем: это изменило бы результаты молча.
             except json.JSONDecodeError as error:
                 raise ValueError(
                     f"Corrupt journal {path}:{number}; preserve it and repair explicitly"
@@ -60,6 +63,7 @@ def read_journal(path):
 
 def append_record(path, record):
     with Path(path).open("a", encoding="utf-8") as stream:
+        # Каждая попытка - отдельная строка. fsync запрашивает её запись на диск.
         stream.write(canonical(record) + "\n")
         stream.flush()
         os.fsync(stream.fileno())

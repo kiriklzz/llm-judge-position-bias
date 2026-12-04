@@ -71,6 +71,7 @@ class JudgeConfig:
 
 
 def api_key(name, file="api_keys.py"):
+    # Переменная окружения имеет приоритет над локальным файлом ключей.
     value = os.environ.get(name)
     if value:
         return value
@@ -108,6 +109,7 @@ class CompatibleJudge:
             "max_tokens": self.config.max_tokens,
             "stream": False,
         }
+        # Закрепляем маршрут без резервного провайдера, чтобы не смешивать условия.
         if self.config.provider_only:
             payload["provider"] = {"only": self.config.provider_only, "allow_fallbacks": False,
                                    "require_parameters": True}
@@ -139,6 +141,7 @@ class CompatibleJudge:
                 raise ValueError("Missing text")
         except (KeyError, IndexError, TypeError, ValueError):
             raise ProviderError("unsupported_response_shape", False) from None
+        # Сохраняем исходный текст и сведения сервиса; вердикт разбирается в runner.
         return {
             "text": text,
             "resolved_model": body.get("model"),

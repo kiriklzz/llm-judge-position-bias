@@ -68,6 +68,7 @@ def run(dataset_path, config_path, directory, repeats=3, seed=42, max_calls=None
     pairs = load_pairs(dataset)
     config = JudgeConfig(**read_json(config_path))
     plan = trial_plan(pairs, repeats, seed)
+    # Манифест фиксирует данные, промпт и настройки до первого вызова модели.
     manifest = make_manifest(dataset, config, repeats, seed)
     manifest["run_id"] = fingerprint(manifest)
     if max_calls is not None and (type(max_calls) is not int or max_calls < 1):
@@ -75,6 +76,7 @@ def run(dataset_path, config_path, directory, repeats=3, seed=42, max_calls=None
     directory = Path(directory)
     with run_lock(directory):
         manifest_path = directory / "manifest.json"
+        # Продолжать можно только тот же эксперимент; новые условия требуют новой папки.
         if manifest_path.exists():
             if read_json(manifest_path) != manifest:
                 raise ValueError("Run settings/data changed: create a new run directory")
@@ -88,6 +90,7 @@ def run(dataset_path, config_path, directory, repeats=3, seed=42, max_calls=None
         records = read_journal(directory / "judgments.jsonl")
         terminal = check_records(records, plan)
         attempted = {record["trial_id"] for record in records}
+        # ok и invalid уже завершены. Исчерпанные ошибки повторяются только по флагу.
         pending = [trial for trial in plan if trial.trial_id not in terminal
                    and (retry_errors or trial.trial_id not in attempted)]
         if not pending:
@@ -103,6 +106,7 @@ def run(dataset_path, config_path, directory, repeats=3, seed=42, max_calls=None
             nonlocal calls
             prompt = messages(by_id[trial.pair_id], trial.order)
             for retry in range(config.attempts):
+                # Лимит вызовов общий для всех потоков, включая повторные попытки.
                 with lock:
                     if stopped.is_set() or (max_calls is not None and calls >= max_calls):
                         return
@@ -128,6 +132,7 @@ def run(dataset_path, config_path, directory, repeats=3, seed=42, max_calls=None
                         stopped.set()
                         raise ValueError(f"Provider rejected request: {error.code}; see journal") from None
                     if retry + 1 < config.attempts:
+                        # Пауза растёт после временных ошибок, но ограничена 30 секундами.
                         sleep(min(2 ** retry, 30))
                     continue
                 except BaseException:

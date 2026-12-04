@@ -42,6 +42,7 @@ def fetch(directory):
     url = f"https://huggingface.co/datasets/{REPOSITORY}/resolve/{quote(revision)}/{HUMAN_FILE}"
     path = directory / "human.parquet"
     download(url, path)
+    # Фиксированная версия и SHA-256 защищают от незаметной замены исходных данных.
     if file_hash(path) != SOURCE_SHA256:
         raise ValueError("Downloaded source checksum differs from the pinned human split")
     manifest = {
@@ -70,6 +71,7 @@ def first_turn(conversation):
 
 
 def consolidate(rows):
+    """Merge votes for the same first-turn pair without sampling new answers."""
     groups = {}
     annotations = {}
     audit = Counter()
@@ -100,6 +102,7 @@ def consolidate(rows):
             model_a, model_b = model_b, model_a
             winner = {"a": "b", "b": "a", "tie": "tie"}[winner]
         pair_id = fingerprint([question_id, question_a, answer_a, answer_b])[:24]
+        # Один голос одного аннотатора учитываем один раз даже при дубле строки.
         annotation_id = (pair_id, judge)
         if annotation_id in annotations:
             if annotations[annotation_id] != winner:
@@ -124,6 +127,8 @@ def consolidate(rows):
         counts = group["human_votes"]
         best = max(counts.values())
         leaders = [key for key, count in counts.items() if count == best]
+        # Итоговая метка - единственный лидер по голосам, не обязательно большинство.
+        # Равенство максимумов даёт None; это не метка tie, а неопределённость.
         group["human_winner"] = leaders[0] if len(leaders) == 1 else None
         group["human_agreement"] = best / sum(counts.values())
         pairs.append(Pair(**group))
@@ -143,6 +148,7 @@ def prepare(raw_directory, output, count=100, seed=42):
     pairs, audit = consolidate(parquet.read_table(path).to_pylist())
     if count > len(pairs):
         raise ValueError(f"Requested {count} pairs, only {len(pairs)} unique pairs available")
+    # Локальный генератор и seed позволяют повторить отбор без влияния на другой код.
     selected = random.Random(seed).sample(pairs, count)
     selected.sort(key=lambda p: p.pair_id)
     document = {

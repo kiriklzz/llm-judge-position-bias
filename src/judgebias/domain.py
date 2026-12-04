@@ -81,6 +81,8 @@ def original_winner(choice, order):
         raise ValueError("Unknown choice or order")
     if choice == "TIE":
         return "tie"
+    # A/B - места в показанном запросе; a/b - неизменные исходные ответы.
+    # В порядке BA выбор A соответствует исходному ответу b.
     if order == "AB":
         return "a" if choice == "A" else "b"
     return "b" if choice == "A" else "a"
@@ -93,6 +95,7 @@ def load_pairs(document):
     if not pairs or len({p.pair_id for p in pairs}) != len(pairs):
         raise ValueError("Dataset is empty or contains duplicate pair IDs")
     for pair in pairs:
+        # Идентификатор зависит от текста: правку пары нельзя скрыть под старым ID.
         expected = fingerprint([pair.question_id, pair.question, pair.answer_a, pair.answer_b])[:24]
         if pair.pair_id != expected:
             raise ValueError(f"Content changed for pair {pair.pair_id}")
